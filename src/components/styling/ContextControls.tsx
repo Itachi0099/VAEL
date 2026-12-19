@@ -3,6 +3,8 @@
 import React, { useState } from 'react';
 import { FormalityLevel, TemperatureLevel, WeatherConditionType } from '@/core/domain';
 import { AlertCircle, Check } from 'lucide-react';
+import { useLocalWeather } from './useLocalWeather';
+import type { LocalWeather } from '@/lib/weather';
 
 export interface OccasionItem {
   slug: string;
@@ -64,6 +66,38 @@ export function ContextControls({
   const [isTempAssumed, setIsTempAssumed] = useState<boolean>(true);
   const [isConditionAssumed, setIsConditionAssumed] = useState<boolean>(true);
   const [isFormalityAssumed, setIsFormalityAssumed] = useState<boolean>(true);
+  // True while temperature + precipitation reflect live local weather (until the user edits either).
+  const [isLive, setIsLive] = useState<boolean>(false);
+
+  const applyLiveWeather = (w: LocalWeather) => {
+    setIsTempAssumed(false);
+    setIsConditionAssumed(false);
+    setIsLive(true);
+    if (onSelectTemperatureLevel) onSelectTemperatureLevel(w.level);
+    if (onSelectWeatherCondition) onSelectWeatherCondition(w.condition);
+    // Legacy single-value weather API: rain wins, otherwise the temperature band.
+    if (onSelectWeather) onSelectWeather(w.condition === 'rain' ? 'rainy' : w.level);
+  };
+
+  const localWeather = useLocalWeather(applyLiveWeather);
+  const isWeatherBusy = localWeather.status === 'locating' || localWeather.status === 'loading';
+
+  // Any manual climate edit hands control back to the user.
+  const takeManualClimateControl = () => {
+    if (isLive) {
+      setIsLive(false);
+      localWeather.reset();
+    }
+  };
+
+  const weatherStatusText =
+    localWeather.status === 'locating'
+      ? 'Finding your location…'
+      : localWeather.status === 'loading'
+      ? 'Fetching local weather…'
+      : localWeather.status === 'success' && isLive && localWeather.weather
+      ? `Using live weather: ${localWeather.weather.summary}, feels like ${Math.round(localWeather.weather.feelsLikeC)}°C.`
+      : localWeather.errorMessage ?? '';
 
   const currentOccasion = ALL_OCCASIONS.find(
     (o) => o.slug === selectedOccasion || (selectedOccasion === 'wedding' && o.slug === 'wedding-guest') || (selectedOccasion === 'college' && o.slug === 'university-college')
@@ -119,6 +153,7 @@ export function ContextControls({
     e.preventDefault();
     const nextItem = tempOptions[nextIdx];
     setIsTempAssumed(false);
+    takeManualClimateControl();
     if (onSelectTemperatureLevel) onSelectTemperatureLevel(nextItem.id);
     if (onSelectWeather) onSelectWeather(nextItem.id);
     const btn = document.getElementById(`temp-btn-${nextItem.id}`);
@@ -137,6 +172,7 @@ export function ContextControls({
     e.preventDefault();
     const nextItem = conditionOptions[nextIdx];
     setIsConditionAssumed(false);
+    takeManualClimateControl();
     if (onSelectWeatherCondition) onSelectWeatherCondition(nextItem.id);
     if (nextItem.id === 'rain' && onSelectWeather) onSelectWeather('rainy');
     else if (nextItem.id === 'dry' && onSelectWeather) onSelectWeather(temperatureLevel || 'mild');
@@ -235,11 +271,32 @@ export function ContextControls({
               <span id="temperature-group-label" className="text-[10px] uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-semibold">
                 TEMPERATURE
               </span>
-              {isTempAssumed && (
-                <span className="text-[9px] uppercase tracking-wider text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 px-1 py-0.2 rounded-2xs">
-                  assumed
+              {isLive && localWeather.weather ? (
+                <span
+                  data-testid="weather-live-badge"
+                  className="whitespace-nowrap text-[9px] uppercase tracking-wider text-sky-800 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800 px-1 py-0.2 rounded-2xs"
+                  title={`Feels like ${Math.round(localWeather.weather.feelsLikeC)}°C — band uses the feels-like temperature`}
+                >
+                  LIVE · {localWeather.weather.summary}
                 </span>
+              ) : (
+                isTempAssumed && (
+                  <span className="text-[9px] uppercase tracking-wider text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 px-1 py-0.2 rounded-2xs">
+                    assumed
+                  </span>
+                )
               )}
+              <button
+                type="button"
+                id="use-local-weather-btn"
+                onClick={() => localWeather.request()}
+                disabled={isWeatherBusy}
+                aria-busy={isWeatherBusy}
+                aria-describedby="local-weather-status"
+                className="whitespace-nowrap text-[10px] tracking-wide text-neutral-600 dark:text-neutral-400 border border-neutral-200 dark:border-neutral-700 px-1.5 py-0.5 hover:border-neutral-400 dark:hover:border-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-neutral-900 dark:focus-visible:outline-white disabled:cursor-wait transition"
+              >
+                <span aria-hidden="true">◎</span> {isWeatherBusy ? 'Locating…' : isLive ? 'Refresh local weather' : 'Use my local weather'}
+              </button>
             </div>
             <div
               role="radiogroup"
@@ -259,6 +316,7 @@ export function ContextControls({
                     onKeyDown={(e) => handleTempKeyDown(e, idx)}
                     onClick={() => {
                       setIsTempAssumed(false);
+                      takeManualClimateControl();
                       if (onSelectTemperatureLevel) onSelectTemperatureLevel(t.id);
                       if (onSelectWeather) onSelectWeather(t.id);
                     }}
@@ -282,10 +340,16 @@ export function ContextControls({
               <span id="condition-group-label" className="text-[10px] uppercase tracking-wider text-neutral-500 dark:text-neutral-400 font-semibold">
                 PRECIPITATION (Clear | Rain)
               </span>
-              {isConditionAssumed && (
-                <span className="text-[9px] uppercase tracking-wider text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 px-1 py-0.2 rounded-2xs">
-                  assumed
+              {isLive ? (
+                <span className="text-[9px] uppercase tracking-wider text-sky-800 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/60 border border-sky-200 dark:border-sky-800 px-1 py-0.2 rounded-2xs">
+                  live
                 </span>
+              ) : (
+                isConditionAssumed && (
+                  <span className="text-[9px] uppercase tracking-wider text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 px-1 py-0.2 rounded-2xs">
+                    assumed
+                  </span>
+                )
               )}
             </div>
             <div
@@ -306,6 +370,7 @@ export function ContextControls({
                     onKeyDown={(e) => handleConditionKeyDown(e, idx)}
                     onClick={() => {
                       setIsConditionAssumed(false);
+                      takeManualClimateControl();
                       if (onSelectWeatherCondition) onSelectWeatherCondition(c.id);
                       if (c.id === 'rain' && onSelectWeather) onSelectWeather('rainy');
                       else if (c.id === 'dry' && onSelectWeather) onSelectWeather(temperatureLevel || 'mild');
@@ -368,6 +433,18 @@ export function ContextControls({
           </div>
         )}
       </div>
+      <p
+        id="local-weather-status"
+        role="status"
+        aria-live="polite"
+        className={`text-[10px] min-h-0 ${
+          localWeather.status === 'denied' || localWeather.status === 'error'
+            ? 'text-red-700 dark:text-red-400'
+            : 'text-neutral-600 dark:text-neutral-400'
+        } ${weatherStatusText ? '' : 'sr-only'}`}
+      >
+        {weatherStatusText}
+      </p>
       <div className="text-[10px] text-neutral-600 dark:text-neutral-400 italic xl:hidden">
         Rain adds water-resistant outer layers and footwear
       </div>
