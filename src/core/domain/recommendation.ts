@@ -30,7 +30,8 @@ export interface RecommendationFactor {
     | 'expression_affinity'
     | 'wardrobe_priority'
     | 'proportion_balance'
-    | 'accessory_coherence';
+    | 'accessory_coherence'
+    | 'learned_feedback';
   weight: number;
   score: number; // 0.0 - 1.0
   reason: string;
