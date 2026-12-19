@@ -7,37 +7,9 @@ import type { TemperatureLevel, WeatherConditionType } from '@/core/domain';
  * Only the coordinates (rounded to 2 decimals, ~1.1 km) are sent.
  */
 
-/**
- * Upper bounds (inclusive, °C) of the temperature bands shown in ContextControls:
- *   cold < 6 · cool 6–15 · mild 16–22 · warm 23–27 · hot > 27
- *
- * The UI labels are integers, so fractional readings between labels are assigned
- * to the warmer band (e.g. 15.1 → mild, 27.1 → hot), which matches the ">27°C"
- * wording of the hot band. No shared constant for these UI bands exists in
- * src/core/domain, so this is the single source of truth for the weather mapping.
- *
- * Note: ClimateFabricRules (src/core/knowledge/climate.ts) derives a level from
- * raw Celsius with different thresholds (8/14/20/28). That path is only used when
- * temperatureLevel is absent; we always pass the level explicitly.
- */
-export const TEMPERATURE_BAND_UPPER_BOUNDS_C = {
-  cold: 6, // exclusive: c < 6
-  cool: 15,
-  mild: 22,
-  warm: 27,
-} as const;
-
-export function celsiusToTemperatureLevel(c: number): TemperatureLevel {
-  if (!Number.isFinite(c)) {
-    throw new RangeError(`Invalid temperature: ${c}`);
-  }
-  const b = TEMPERATURE_BAND_UPPER_BOUNDS_C;
-  if (c < b.cold) return 'cold';
-  if (c <= b.cool) return 'cool';
-  if (c <= b.mild) return 'mild';
-  if (c <= b.warm) return 'warm';
-  return 'hot';
-}
+// Temperature bands live in the domain layer so the engine and UI share them.
+export { TEMPERATURE_BAND_UPPER_BOUNDS_C, celsiusToTemperatureLevel } from '@/core/domain/context';
+import { celsiusToTemperatureLevel } from '@/core/domain/context';
 
 /** Short human labels for WMO weather interpretation codes (Open-Meteo subset). */
 const WMO_DESCRIPTIONS: Record<number, string> = {

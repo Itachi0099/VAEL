@@ -1,5 +1,5 @@
 import { Garment } from '../domain/fashion';
-import { Context } from '../domain/context';
+import { Context, celsiusToTemperatureLevel } from '../domain/context';
 
 export interface ClimateEvaluationResult {
   score: number; // 0.0 to 1.0
@@ -35,7 +35,7 @@ export class ClimateFabricRules {
     const temp = context.temperatureCelsius;
     const tempLevel = context.temperatureLevel || (
       temp !== undefined
-        ? temp >= 28 ? 'hot' : temp >= 20 ? 'warm' : temp >= 14 ? 'mild' : temp >= 8 ? 'cool' : 'cold'
+        ? celsiusToTemperatureLevel(temp)
         : context.weather === 'hot' ? 'hot'
         : context.weather === 'warm' ? 'warm'
         : context.weather === 'cool' ? 'cool'
