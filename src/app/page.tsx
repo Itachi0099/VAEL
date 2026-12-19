@@ -20,6 +20,7 @@ import { ProfileModal, ProfileFormData } from '@/components/styling/ProfileModal
 import { ContextControls } from '@/components/styling/ContextControls';
 import { StylePreferences } from '@/components/styling/StylePreferences';
 import { LookCard } from '@/components/styling/LookCard';
+import type { ShareContext } from '@/lib/share-token';
 import { EmptyState } from '@/components/styling/EmptyState';
 import { useTasteFeedback } from '@/components/styling/useTasteFeedback';
 import type { LookFeedbackAction, LookFeedbackReason } from '@/core/intelligence/feedback-reducer';
@@ -159,6 +160,9 @@ export default function VaelShell() {
     }
   };
 
+  // Real (feels-like) °C from live local weather; cleared on any manual climate edit.
+  const liveCelsiusRef = useRef<number | undefined>(undefined);
+
   const generateLooksForContext = async (
     userToUse: User | null,
     occ = selectedOccasion,
@@ -183,6 +187,9 @@ export default function VaelShell() {
         activeStyles: styles,
         targetFormality: formality,
       };
+      if (liveCelsiusRef.current !== undefined) {
+        payload.temperature = liveCelsiusRef.current;
+      }
 
       if (profileMode === 'CONFIGURED' && userToUse) {
         payload.customUser = userToUse;
@@ -440,6 +447,7 @@ export default function VaelShell() {
   };
 
   const handleWeatherChange = (w: WeatherCondition) => {
+    liveCelsiusRef.current = undefined;
     setSelectedWeather(w);
     if (w === 'rainy') {
       setSelectedCondition('rain');
@@ -453,6 +461,7 @@ export default function VaelShell() {
   };
 
   const handleTemperatureChange = (t: TemperatureLevel) => {
+    liveCelsiusRef.current = undefined;
     setSelectedTemperature(t);
     const weatherMap: Record<TemperatureLevel, WeatherCondition> = {
       cold: 'cold',
@@ -467,10 +476,20 @@ export default function VaelShell() {
   };
 
   const handleConditionChange = (c: WeatherConditionType) => {
+    liveCelsiusRef.current = undefined;
     setSelectedCondition(c);
     const legacyWeather: WeatherCondition = c === 'rain' ? 'rainy' : (selectedTemperature as WeatherCondition) || 'mild';
     setSelectedWeather(legacyWeather);
     generateLooksForContext(activeUser, selectedOccasion, legacyWeather, selectedStyles, formalityOverride, selectedTemperature, c);
+  };
+
+  const handleLiveWeather = (w: { level: TemperatureLevel; condition: WeatherConditionType; celsius: number }) => {
+    liveCelsiusRef.current = w.celsius;
+    const legacyWeather: WeatherCondition = w.condition === 'rain' ? 'rainy' : w.level;
+    setSelectedTemperature(w.level);
+    setSelectedCondition(w.condition);
+    setSelectedWeather(legacyWeather);
+    generateLooksForContext(activeUser, selectedOccasion, legacyWeather, selectedStyles, formalityOverride, w.level, w.condition);
   };
 
   const handleExploreStyle = async (slug: string) => {
@@ -576,6 +595,13 @@ export default function VaelShell() {
     applyTasteResult(result.user, result.notice);
   };
 
+  const shareContext: ShareContext = {
+    occasionSlug: selectedOccasion,
+    temperatureLevel: selectedTemperature,
+    condition: selectedCondition,
+    formality: formalityOverride,
+  };
+
   return (
     <div className="max-w-6xl mx-auto px-6 py-12">
       {/* Brand & Editorial Masthead */}
@@ -663,6 +689,7 @@ export default function VaelShell() {
           onSelectWeatherCondition={handleConditionChange}
           weather={selectedWeather}
           onSelectWeather={handleWeatherChange}
+          onApplyLiveWeather={handleLiveWeather}
           formalityOverride={formalityOverride}
           onSelectFormality={(f) => {
             setFormalityOverride(f);
@@ -825,13 +852,13 @@ export default function VaelShell() {
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 {topThreeLooks.looks && topThreeLooks.looks.length > 0 ? (
                   topThreeLooks.looks.map((l, idx) => (
-                    <LookCard key={l.id} look={l} isExpanded={l.tier === 'BEST_MATCH' || idx === 0} onFeedback={handleLookFeedback} />
+                    <LookCard key={l.id} look={l} isExpanded={l.tier === 'BEST_MATCH' || idx === 0} onFeedback={handleLookFeedback} shareContext={shareContext} />
                   ))
                 ) : (
                   <>
-                    <LookCard look={topThreeLooks.safe} onFeedback={handleLookFeedback} />
-                    <LookCard look={topThreeLooks.bestMatch} isExpanded={true} onFeedback={handleLookFeedback} />
-                    <LookCard look={topThreeLooks.stretch} onFeedback={handleLookFeedback} />
+                    <LookCard look={topThreeLooks.safe} shareContext={shareContext} onFeedback={handleLookFeedback} />
+                    <LookCard look={topThreeLooks.bestMatch} shareContext={shareContext} isExpanded={true} onFeedback={handleLookFeedback} />
+                    <LookCard look={topThreeLooks.stretch} shareContext={shareContext} onFeedback={handleLookFeedback} />
                   </>
                 )}
               </div>

@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useId, useState } from 'react';
+import { ShareLookButton } from './ShareLookButton';
+import type { ShareContext } from '@/lib/share-token';
 import { CompleteLook, ConfidenceState, RecommendationTier } from '@/core/domain';
 import { ShieldCheck, Sparkles, Compass, AlertCircle, ChevronDown, ChevronUp, Check, Info, Heart, ThumbsDown } from 'lucide-react';
 import {
@@ -29,6 +31,8 @@ interface LookCardProps {
   isExpanded?: boolean;
   /** Optional taste-learning hook. When provided, a compact feedback bar is rendered. */
   onFeedback?: (lookId: string, action: LookFeedbackAction, reason?: LookFeedbackReason) => void;
+  /** When provided, a share-link button is rendered (no profile data is included in the link). */
+  shareContext?: ShareContext;
 }
 
 const FEEDBACK_BTN_BASE =
@@ -123,7 +127,7 @@ function LookFeedbackBar({
   );
 }
 
-export function LookCard({ look, isExpanded = false, onFeedback }: LookCardProps) {
+export function LookCard({ look, isExpanded = false, onFeedback, shareContext }: LookCardProps) {
   const [detailsOpen, setDetailsOpen] = useState(isExpanded);
   const { tier, tierRationale, outfit, hairStyle, groomingStyle, confidence, reasons, cautions } = look;
 
@@ -356,6 +360,11 @@ export function LookCard({ look, isExpanded = false, onFeedback }: LookCardProps
 
       {/* Taste feedback (optional) */}
       {onFeedback && <LookFeedbackBar lookId={look.id} onFeedback={onFeedback} />}
+      {shareContext && (
+        <div className="border-t border-neutral-200 dark:border-neutral-800 px-3 py-2.5" data-testid="look-share">
+          <ShareLookButton look={look} context={shareContext} />
+        </div>
+      )}
 
       {/* Accordion Toggle for Technical Factors */}
       <div className="border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-800/40 p-3">

@@ -43,6 +43,12 @@ interface ContextControlsProps {
   onSelectWeather?: (weather: any) => void;
   formalityOverride?: FormalityLevel;
   onSelectFormality?: (level: FormalityLevel, isOverridden?: boolean) => void;
+  /**
+   * Optional: receive live weather as ONE update (band, precipitation and feels-like °C).
+   * When provided it replaces the separate temperature/condition/weather callbacks for the
+   * live path, so the parent can regenerate once with consistent state.
+   */
+  onApplyLiveWeather?: (w: { level: TemperatureLevel; condition: WeatherConditionType; celsius: number }) => void;
 }
 
 export function ContextControls({
@@ -58,6 +64,7 @@ export function ContextControls({
   onSelectWeather,
   formalityOverride,
   onSelectFormality,
+  onApplyLiveWeather,
 }: ContextControlsProps) {
   const [pendingFormalityOverride, setPendingFormalityOverride] = useState<FormalityLevel | null>(null);
 
@@ -73,6 +80,10 @@ export function ContextControls({
     setIsTempAssumed(false);
     setIsConditionAssumed(false);
     setIsLive(true);
+    if (onApplyLiveWeather) {
+      onApplyLiveWeather({ level: w.level, condition: w.condition, celsius: w.feelsLikeC });
+      return;
+    }
     if (onSelectTemperatureLevel) onSelectTemperatureLevel(w.level);
     if (onSelectWeatherCondition) onSelectWeatherCondition(w.condition);
     // Legacy single-value weather API: rain wins, otherwise the temperature band.
