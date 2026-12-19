@@ -126,8 +126,11 @@ export class MockVisualAnalyzer implements VisualAnalyzer {
     await new Promise((resolve) => setTimeout(resolve, 50));
 
     // Cycle through archetypes or return default
-    const result = { ...this.archetypes[this.archetypeIndex % this.archetypes.length] };
-    result.metadata.processedAt = new Date().toISOString();
+    const preset = this.archetypes[this.archetypeIndex % this.archetypes.length];
+    const result: VisualAnalysisResult = {
+      ...preset,
+      metadata: { ...preset.metadata, processedAt: new Date().toISOString() },
+    };
     this.archetypeIndex++;
     return result;
   }
