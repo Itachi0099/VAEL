@@ -99,7 +99,10 @@ function validateImageUrl(value: string): ValidatedVisionInput {
 
 /**
  * Validates the parsed JSON body of POST /api/vision/analyze.
- * Accepts `{ image | base64: dataUrl }` or `{ imageUrl: https URL }`, plus optional `contextHint`.
+ * Accepts `{ image | base64: dataUrl }` plus optional `contextHint`.
+ *
+ * Remote `imageUrl` is deliberately refused: the AI SDK may download URLs server-side
+ * without checking where the hostname resolves (SSRF risk). The UI only sends data URLs.
  */
 export function validateVisionRequestBody(body: unknown): ValidatedVisionInput {
   if (!body || typeof body !== 'object' || Array.isArray(body)) {
@@ -114,13 +117,12 @@ export function validateVisionRequestBody(body: unknown): ValidatedVisionInput {
   }
   const contextHint = b.contextHint as ValidatedVisionInput['contextHint'];
 
-  if (dataUrl !== undefined && imageUrl !== undefined) {
-    throw new VisionInputError(400, 'ambiguous_image', 'Send either an image data URL or an imageUrl, not both.');
+  if (imageUrl !== undefined) {
+    throw new VisionInputError(400, 'image_url_unsupported', 'Remote image URLs are not accepted. Upload the image as a data URL in `image`.');
   }
   if (typeof dataUrl === 'string') return { ...validateDataUrl(dataUrl), contextHint };
-  if (typeof imageUrl === 'string') return { ...validateImageUrl(imageUrl), contextHint };
-  if (dataUrl !== undefined || imageUrl !== undefined) {
+  if (dataUrl !== undefined) {
     throw new VisionInputError(400, 'invalid_image', 'Image must be a string.');
   }
-  throw new VisionInputError(400, 'missing_image', 'No image provided. Send `image` (data URL) or `imageUrl`.');
+  throw new VisionInputError(400, 'missing_image', 'No image provided. Send `image` as a data URL.');
 }

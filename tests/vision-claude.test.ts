@@ -339,10 +339,9 @@ describe('POST /api/vision/analyze', () => {
     expect(spy).not.toHaveBeenCalled();
   });
 
-  it('accepts the legacy `base64` field and an https imageUrl', async () => {
+  it('accepts the legacy `base64` field', async () => {
     noKeys();
     expect((await POST(jsonRequest({ base64: JPEG_DATA_URL }))).status).toBe(200);
-    expect((await POST(jsonRequest({ imageUrl: 'https://images.example.com/me.jpg' }))).status).toBe(200);
   });
 
   it.each([
@@ -350,17 +349,18 @@ describe('POST /api/vision/analyze', () => {
     ['non-object body', '[]', 400, 'invalid_body'],
     ['missing image', {}, 400, 'missing_image'],
     ['non-string image', { image: 42 }, 400, 'invalid_image'],
-    ['both image and url', { image: JPEG_DATA_URL, imageUrl: 'https://x.example.com/a.jpg' }, 400, 'ambiguous_image'],
+    ['both image and url', { image: JPEG_DATA_URL, imageUrl: 'https://x.example.com/a.jpg' }, 400, 'image_url_unsupported'],
+    ['public https URL (SSRF guard)', { imageUrl: 'https://images.example.com/me.jpg' }, 400, 'image_url_unsupported'],
     ['raw base64 without data URL', { image: JPEG_BYTES.toString('base64') }, 400, 'invalid_image'],
     ['non-image MIME', { image: `data:application/pdf;base64,${JPEG_BYTES.toString('base64')}` }, 415, 'unsupported_media_type'],
     ['unsupported image MIME', { image: `data:image/svg+xml;base64,${JPEG_BYTES.toString('base64')}` }, 415, 'unsupported_media_type'],
     ['bytes that are not an image', { image: `data:image/jpeg;base64,${Buffer.from('%PDF-1.7 hello world').toString('base64')}` }, 415, 'unsupported_media_type'],
     ['invalid base64', { image: 'data:image/jpeg;base64,@@@###' }, 400, 'invalid_image'],
-    ['http URL', { imageUrl: 'http://images.example.com/a.jpg' }, 400, 'invalid_image_url'],
-    ['localhost URL', { imageUrl: 'https://localhost/a.jpg' }, 400, 'invalid_image_url'],
-    ['private IP URL', { imageUrl: 'https://169.254.169.254/latest' }, 400, 'invalid_image_url'],
-    ['IPv6 literal URL', { imageUrl: 'https://[::1]/a.jpg' }, 400, 'invalid_image_url'],
-    ['garbage URL', { imageUrl: 'not a url' }, 400, 'invalid_image_url'],
+    ['http URL', { imageUrl: 'http://images.example.com/a.jpg' }, 400, 'image_url_unsupported'],
+    ['localhost URL', { imageUrl: 'https://localhost/a.jpg' }, 400, 'image_url_unsupported'],
+    ['private IP URL', { imageUrl: 'https://169.254.169.254/latest' }, 400, 'image_url_unsupported'],
+    ['IPv6 literal URL', { imageUrl: 'https://[::1]/a.jpg' }, 400, 'image_url_unsupported'],
+    ['garbage URL', { imageUrl: 'not a url' }, 400, 'image_url_unsupported'],
     ['bad contextHint', { image: JPEG_DATA_URL, contextHint: 'x-ray' }, 400, 'invalid_context_hint'],
   ])('rejects %s', async (_name, body, status, code) => {
     noKeys();
