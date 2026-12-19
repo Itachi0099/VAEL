@@ -6,3 +6,5 @@ export * from './outfit-compatibility';
 export * from './style-compatibility';
 export * from './engine';
 export * from './complete-look-validator';
+export * from './feedback-reducer';
+export * from './learned-feedback';

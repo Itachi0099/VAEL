@@ -319,4 +319,63 @@ test.describe('VAEL Live Interaction & E2E Suite (R1.4)', () => {
     // Verify 2D Flat-Lay fallback renders
     await expect(page.locator('text=EDITORIAL FLAT-LAY PRESENTATION')).toBeVisible();
   });
+  // (h) Taste feedback: like/pass bar is accessible, records a reason, regenerates, summarizes and resets
+  test('(h) Taste feedback: Not for me + reason updates notice and learned summary; reset clears; AA contrast', async ({ page }) => {
+    await page.evaluate(() => localStorage.removeItem('vael_taste_feedback'));
+    const tryDemoBtn = page.getByRole('button', { name: 'TRY DEMO', exact: true });
+    if (await tryDemoBtn.isVisible()) {
+      await tryDemoBtn.click();
+    }
+
+    const bars = page.getByTestId('look-feedback-bar');
+    await expect(bars.first()).toBeVisible();
+    expect(await bars.count()).toBeGreaterThanOrEqual(1);
+
+    const firstBar = bars.first();
+    const love = firstBar.getByRole('button', { name: 'More like this' });
+    const pass = firstBar.getByRole('button', { name: 'Not for me' });
+    await expect(love).toHaveAttribute('aria-pressed', 'false');
+    await expect(pass).toHaveAttribute('aria-pressed', 'false');
+
+    // Keyboard reachable: focus "Not for me" and open the optional reason row with Enter
+    await pass.focus();
+    await expect(pass).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(pass).toHaveAttribute('aria-expanded', 'true');
+    const reasons = firstBar.getByRole('group', { name: 'Why not? (optional)' });
+    await expect(reasons).toBeVisible();
+    await expect(reasons.getByRole('button', { name: 'Skip' })).toBeVisible();
+
+    // Contrast holds with the reason chips open (light + dark)
+    await page.waitForTimeout(400); // let button color transitions settle before sampling
+    const lightAxe = await new AxeBuilder({ page }).include('[data-testid="look-feedback-bar"]').withRules(['color-contrast']).analyze();
+    expect(lightAxe.violations).toEqual([]);
+    await page.getByRole('button', { name: 'Toggle dark mode' }).click();
+    await page.waitForTimeout(300);
+    const darkAxe = await new AxeBuilder({ page }).include('[data-testid="look-feedback-bar"]').withRules(['color-contrast']).analyze();
+    expect(darkAxe.violations).toEqual([]);
+    await page.getByRole('button', { name: 'Toggle dark mode' }).click();
+
+    // Choose a reason -> pass recorded, notice shown, learned summary appears after regeneration
+    await reasons.getByRole('button', { name: 'Fit too loose' }).click();
+    await expect(page.locator('text=/Noted — fewer (oversized|loose) fits\./')).toBeVisible();
+    const summary = page.getByTestId('taste-summary');
+    await expect(summary).toBeVisible();
+    await expect(summary).toContainText('What VAEL has learned');
+
+    const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('vael_taste_feedback') || '{}'));
+    expect(stored.history?.length).toBe(1);
+    expect(stored.repeatPassCount?.oversized).toBe(1);
+
+    // "More like this" on a regenerated card: aria-pressed flips and a notice confirms
+    await page.waitForTimeout(900);
+    const freshLove = page.getByTestId('look-feedback-bar').first().getByRole('button', { name: 'More like this' });
+    await freshLove.click();
+    await expect(page.locator('text=/Noted — more looks like/')).toBeVisible();
+
+    // Reset clears learned taste
+    await summary.getByRole('button', { name: 'Reset' }).click();
+    await expect(page.locator('text=Learned taste cleared')).toBeVisible();
+    await expect(summary).not.toBeVisible();
+  });
 });
