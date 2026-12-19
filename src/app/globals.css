@@ -66,6 +66,22 @@ html.dark .bg-neutral-50 {
   background-color: #1d1d21 !important;
 }
 
+/* Light tints with an opacity modifier (bg-neutral-50/50 etc.) and light grey fills are
+   not matched by the rule above; left alone they render as flat mid-grey on the dark page,
+   which makes the remapped light labels unreadable. */
+html.dark [class*="bg-neutral-50/"],
+html.dark [class*="bg-neutral-100/"] {
+  background-color: rgba(255, 255, 255, 0.025) !important;
+}
+
+html.dark .bg-neutral-100 {
+  background-color: #222227 !important;
+}
+
+html.dark .bg-neutral-200 {
+  background-color: #2a2a30 !important;
+}
+
 html.dark .border-neutral-200,
 html.dark .border-neutral-300 {
   border-color: #2a2a30 !important;
