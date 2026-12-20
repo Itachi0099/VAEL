@@ -658,6 +658,11 @@ Every returned look card provides **ONE concrete prompt** in \`toIncreaseConfide
 
   for (const cfg of profileConfigs) {
     const userToEvaluate = cfg.user as User;
+    // The base profile carries a placeholder hairTexture signal ('straight'). Keep it in
+    // step with the profile's own entered hair texture so the exported evidence matches.
+    const enteredTexture = userToEvaluate.visualProfile?.hair?.texture;
+    const hairSignal = userToEvaluate.styleProfile?.evidenceSignals?.hairTexture;
+    if (enteredTexture && hairSignal) hairSignal.value = enteredTexture;
     const contextToEvaluate = cfg.context as Context | undefined;
     const result = VaelStylingEngine.generateTopThreeLooks({
       user: userToEvaluate,
