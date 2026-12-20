@@ -81,7 +81,7 @@
         },
         "evidenceSignals": {
           "hairTexture": {
-            "value": "straight",
+            "value": "curly",
             "authority": "USER_ENTERED",
             "confidence": 1,
             "source": "manual_input",
@@ -123,7 +123,7 @@
       "styleExpression": "androgynous",
       "evidenceSignals": {
         "hairTexture": {
-          "value": "straight",
+          "value": "curly",
           "authority": "USER_ENTERED",
           "confidence": 1,
           "source": "manual_input",
@@ -177,7 +177,7 @@
     "looksCount": 3,
     "contextApplied": "Modern Office / Workplace",
     "vetoedCandidateCount": 15,
-    "evaluatedCandidateCount": 4487,
+    "evaluatedCandidateCount": 4959,
     "looks": [
       {
         "tier": "BEST_MATCH",
@@ -195,20 +195,20 @@
         ],
         "cautions": [],
         "outfit": {
-          "id": "gen_separates_fluid-open-weave-shirt-white_backless-leather-mules-black_cocoon-wool-overcoat-grey",
-          "title": "Open-Weave Cotton-Linen Knit Resort Shirt (Optic White) & Square-Toe Backless Leather Mules",
+          "id": "gen_separates_boiled-wool-overshirt-charcoal_backless-leather-mules-black_houndstooth-raglan-coat-grey",
+          "title": "Boiled Wool Snap Overshirt (Charcoal) & Square-Toe Backless Leather Mules",
           "primaryStyleSlug": "minimal",
           "formality": 3,
           "score": 0.92,
           "items": [
             {
               "category": "top",
-              "subcategory": "polo",
-              "name": "Open-Weave Cotton-Linen Knit Resort Shirt (Optic White)",
-              "material": "180gsm breathable open-knit cotton-linen mesh",
-              "color": "optic-white",
+              "subcategory": "overshirt",
+              "name": "Boiled Wool Snap Overshirt (Charcoal)",
+              "material": "dense Austrian boiled wool",
+              "color": "charcoal",
               "fit": "relaxed",
-              "modestyRating": "standard",
+              "modestyRating": "high-coverage",
               "genderCoding": "androgynous",
               "layerPosition": 0
             },
@@ -226,11 +226,11 @@
             {
               "category": "outerwear",
               "subcategory": "overcoat",
-              "name": "Oversized Cocoon Silhouette Wool Overcoat (Heather Grey)",
-              "material": "460gsm boiled virgin wool",
-              "color": "heather-grey",
+              "name": "Oversized Houndstooth Raglan Coat",
+              "material": "heavy British wool tweed",
+              "color": "black-and-white-houndstooth",
               "fit": "oversized",
-              "modestyRating": "covered-both",
+              "modestyRating": "high-coverage",
               "genderCoding": "androgynous",
               "layerPosition": 1
             },
@@ -314,16 +314,16 @@
           ],
           "traceableReasons": [
             {
-              "reasonId": "rea_gen_separates_fluid-open-weave-shirt-white_backless-leather-mules-black_cocoon-wool-overcoat-grey_0_1791972638764",
+              "reasonId": "rea_gen_separates_boiled-wool-overshirt-charcoal_backless-leather-mules-black_houndstooth-raglan-coat-grey_0_1797786145216",
               "text": "Directly mirrors your personal style axis coordinates.",
               "signalIds": [
                 "user.styleProfile.styleVector",
                 "user.styleProfile.preferences.preferredStyleSlugs"
               ],
               "knowledgeEntryIds": [
-                "gar_fluid_open_weave_shirt_white",
+                "gar_heavy_overshirt_boiled_wool",
                 "gar_cropped_trousers_black",
-                "gar_fluid_cocoon_wool_coat_heather_grey",
+                "gar_houndstooth_raglan_coat",
                 "gar_leather_mules_black",
                 "style_minimal"
               ],
@@ -332,16 +332,16 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_gen_separates_fluid-open-weave-shirt-white_backless-leather-mules-black_cocoon-wool-overcoat-grey_1_1791972638764",
+              "reasonId": "rea_gen_separates_boiled-wool-overshirt-charcoal_backless-leather-mules-black_houndstooth-raglan-coat-grey_1_1797786145216",
               "text": "Longline architectural outerwear framing a streamlined linear base",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
                 "context.occasion"
               ],
               "knowledgeEntryIds": [
-                "gar_fluid_open_weave_shirt_white",
+                "gar_heavy_overshirt_boiled_wool",
                 "gar_cropped_trousers_black",
-                "gar_fluid_cocoon_wool_coat_heather_grey",
+                "gar_houndstooth_raglan_coat",
                 "gar_leather_mules_black"
               ],
               "factor": "general",
@@ -349,16 +349,16 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_gen_separates_fluid-open-weave-shirt-white_backless-leather-mules-black_cocoon-wool-overcoat-grey_2_1791972638764",
+              "reasonId": "rea_gen_separates_boiled-wool-overshirt-charcoal_backless-leather-mules-black_houndstooth-raglan-coat-grey_2_1797786145216",
               "text": "Strong contrast between light and deep neutral values establishes crisp visual separation.",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
                 "context.occasion"
               ],
               "knowledgeEntryIds": [
-                "gar_fluid_open_weave_shirt_white",
+                "gar_heavy_overshirt_boiled_wool",
                 "gar_cropped_trousers_black",
-                "gar_fluid_cocoon_wool_coat_heather_grey",
+                "gar_houndstooth_raglan_coat",
                 "gar_leather_mules_black"
               ],
               "factor": "general",
@@ -412,20 +412,20 @@
         ],
         "cautions": [],
         "outfit": {
-          "id": "gen_separates_fluid-open-weave-shirt-white_backless-leather-mules-black_gabardine-trench-khaki",
-          "title": "Open-Weave Cotton-Linen Knit Resort Shirt (Optic White) & Square-Toe Backless Leather Mules",
+          "id": "gen_separates_boiled-wool-overshirt-charcoal_fluid-knit-hybrid-derbies-black_houndstooth-raglan-coat-grey",
+          "title": "Boiled Wool Snap Overshirt (Charcoal) & Technical Knit & Calfskin Hybrid Derbies (Black)",
           "primaryStyleSlug": "minimal",
           "formality": 3,
           "score": 0.92,
           "items": [
             {
               "category": "top",
-              "subcategory": "polo",
-              "name": "Open-Weave Cotton-Linen Knit Resort Shirt (Optic White)",
-              "material": "180gsm breathable open-knit cotton-linen mesh",
-              "color": "optic-white",
+              "subcategory": "overshirt",
+              "name": "Boiled Wool Snap Overshirt (Charcoal)",
+              "material": "dense Austrian boiled wool",
+              "color": "charcoal",
               "fit": "relaxed",
-              "modestyRating": "standard",
+              "modestyRating": "high-coverage",
               "genderCoding": "androgynous",
               "layerPosition": 0
             },
@@ -442,10 +442,10 @@
             },
             {
               "category": "outerwear",
-              "subcategory": "trench",
-              "name": "Belted Gabardine Trench Coat",
-              "material": "weatherproof cotton gabardine",
-              "color": "sand-khaki",
+              "subcategory": "overcoat",
+              "name": "Oversized Houndstooth Raglan Coat",
+              "material": "heavy British wool tweed",
+              "color": "black-and-white-houndstooth",
               "fit": "oversized",
               "modestyRating": "high-coverage",
               "genderCoding": "androgynous",
@@ -453,9 +453,9 @@
             },
             {
               "category": "footwear",
-              "subcategory": "mules",
-              "name": "Square-Toe Backless Leather Mules",
-              "material": "smooth calf leather, stacked heel",
+              "subcategory": "oxfords",
+              "name": "Technical Knit & Calfskin Hybrid Derbies (Black)",
+              "material": "High-density breathable engineered knit with leather rand",
               "color": "black",
               "fit": "regular",
               "modestyRating": "standard",
@@ -520,17 +520,17 @@
           ],
           "traceableReasons": [
             {
-              "reasonId": "rea_gen_separates_fluid-open-weave-shirt-white_backless-leather-mules-black_gabardine-trench-khaki_0_1791972638764",
+              "reasonId": "rea_gen_separates_boiled-wool-overshirt-charcoal_fluid-knit-hybrid-derbies-black_houndstooth-raglan-coat-grey_0_1797786145216",
               "text": "Directly mirrors your personal style axis coordinates.",
               "signalIds": [
                 "user.styleProfile.styleVector",
                 "user.styleProfile.preferences.preferredStyleSlugs"
               ],
               "knowledgeEntryIds": [
-                "gar_fluid_open_weave_shirt_white",
+                "gar_heavy_overshirt_boiled_wool",
                 "gar_cropped_trousers_black",
-                "gar_trench_coat_khaki",
-                "gar_leather_mules_black",
+                "gar_houndstooth_raglan_coat",
+                "gar_fluid_mesh_knit_derbies_black",
                 "style_minimal"
               ],
               "factor": "style_affinity",
@@ -538,34 +538,34 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_gen_separates_fluid-open-weave-shirt-white_backless-leather-mules-black_gabardine-trench-khaki_1_1791972638764",
+              "reasonId": "rea_gen_separates_boiled-wool-overshirt-charcoal_fluid-knit-hybrid-derbies-black_houndstooth-raglan-coat-grey_1_1797786145216",
               "text": "Longline architectural outerwear framing a streamlined linear base",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
                 "context.occasion"
               ],
               "knowledgeEntryIds": [
-                "gar_fluid_open_weave_shirt_white",
+                "gar_heavy_overshirt_boiled_wool",
                 "gar_cropped_trousers_black",
-                "gar_trench_coat_khaki",
-                "gar_leather_mules_black"
+                "gar_houndstooth_raglan_coat",
+                "gar_fluid_mesh_knit_derbies_black"
               ],
               "factor": "general",
               "authority": "USER_ENTERED",
               "isAssumed": false
             },
             {
-              "reasonId": "rea_gen_separates_fluid-open-weave-shirt-white_backless-leather-mules-black_gabardine-trench-khaki_2_1791972638764",
+              "reasonId": "rea_gen_separates_boiled-wool-overshirt-charcoal_fluid-knit-hybrid-derbies-black_houndstooth-raglan-coat-grey_2_1797786145216",
               "text": "Strong contrast between light and deep neutral values establishes crisp visual separation.",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
                 "context.occasion"
               ],
               "knowledgeEntryIds": [
-                "gar_fluid_open_weave_shirt_white",
+                "gar_heavy_overshirt_boiled_wool",
                 "gar_cropped_trousers_black",
-                "gar_trench_coat_khaki",
-                "gar_leather_mules_black"
+                "gar_houndstooth_raglan_coat",
+                "gar_fluid_mesh_knit_derbies_black"
               ],
               "factor": "general",
               "authority": "USER_ENTERED",
@@ -610,39 +610,39 @@
           "explanation": "Supported by verified user formality, confirmed climate, explicit style vector, and grooming inputs.",
           "toIncreaseConfidence": "Add specific footwear preferences to further personalize lower-leg grounding."
         },
-        "overallHarmonyScore": 0.91,
+        "overallHarmonyScore": 0.92,
         "reasons": [
-          "Structured upper anchor balanced with fluid wide-leg lower volume",
-          "Tonal neutral palette ensures high versatility and effortless visual cohesion.",
+          "Cropped upper proportion offset by expansive lower volume",
+          "Strong contrast between light and deep neutral values establishes crisp visual separation.",
           "Aligned to Modern Office / Workplace formality."
         ],
         "cautions": [],
         "outfit": {
-          "id": "outfit_fluid_cold_cocoon_coat_01",
-          "title": "Cocoon Wool Overcoat & Double-Pleated Trousers",
+          "id": "outfit_korean_minimal_01",
+          "title": "Monochrome Fluid Tailoring",
           "primaryStyleSlug": "korean-minimal",
           "formality": 3,
-          "score": 0.91,
+          "score": 0.92,
           "items": [
             {
               "category": "top",
-              "subcategory": "knitwear",
-              "name": "Minimal Ribbed Mock Neck",
-              "material": "compact modal-wool jersey",
-              "color": "jet-black",
-              "fit": "slim",
-              "modestyRating": "high-coverage",
+              "subcategory": "t-shirt",
+              "name": "Heavyweight Boxy Tee (Off-White)",
+              "material": "300gsm combed organic cotton",
+              "color": "off-white",
+              "fit": "boxy",
+              "modestyRating": "standard",
               "genderCoding": "androgynous",
               "layerPosition": 0
             },
             {
               "category": "outerwear",
-              "subcategory": "overcoat",
-              "name": "Oversized Cocoon Silhouette Wool Overcoat (Heather Grey)",
-              "material": "460gsm boiled virgin wool",
-              "color": "heather-grey",
-              "fit": "oversized",
-              "modestyRating": "covered-both",
+              "subcategory": "blazer",
+              "name": "Deconstructed Wool Blazer",
+              "material": "tropical virgin wool",
+              "color": "charcoal",
+              "fit": "relaxed",
+              "modestyRating": "high-coverage",
               "genderCoding": "androgynous",
               "layerPosition": 1
             },
@@ -659,23 +659,12 @@
             },
             {
               "category": "footwear",
-              "subcategory": "boot",
-              "name": "Commando Lug-Sole Waterproof Chelsea Boots",
-              "material": "hydrophobic full-grain calf leather, Vibram lug sole",
-              "color": "matte-black",
+              "subcategory": "derbies",
+              "name": "Commando-Sole Leather Derbies",
+              "material": "polished binder calf leather, Vibram lug sole",
+              "color": "polished-black",
               "fit": "regular",
               "modestyRating": "standard",
-              "genderCoding": "androgynous",
-              "layerPosition": 0
-            },
-            {
-              "category": "accessory",
-              "subcategory": "bag",
-              "name": "Architectural Box-Calf Minimal Tote Bag (Black)",
-              "material": "Smooth Italian calfskin with microfiber lining",
-              "color": "black",
-              "fit": "regular",
-              "modestyRating": "unrestricted",
               "genderCoding": "androgynous",
               "layerPosition": 0
             },
@@ -700,6 +689,17 @@
               "modestyRating": "standard",
               "genderCoding": "androgynous",
               "layerPosition": 0
+            },
+            {
+              "category": "accessory",
+              "subcategory": "belt",
+              "name": "1.25\" Vegetable-Tanned Bridle Leather Belt",
+              "material": "English bridle leather, solid brass buckle",
+              "color": "cognac-brown",
+              "fit": "regular",
+              "modestyRating": "standard",
+              "genderCoding": "unspecified",
+              "layerPosition": 0
             }
           ],
           "factors": [
@@ -712,14 +712,14 @@
             {
               "category": "silhouette_balance",
               "weight": 3,
-              "score": 0.95,
-              "reason": "Structured upper anchor balanced with fluid wide-leg lower volume"
+              "score": 0.96,
+              "reason": "Cropped upper proportion offset by expansive lower volume"
             },
             {
               "category": "color_harmony",
               "weight": 3,
-              "score": 0.92,
-              "reason": "Color story: tonal-neutral"
+              "score": 0.94,
+              "reason": "Color story: strong-contrast"
             },
             {
               "category": "occasion_fit",
@@ -754,54 +754,51 @@
           ],
           "traceableReasons": [
             {
-              "reasonId": "rea_outfit_fluid_cold_cocoon_coat_01_0_1791972638757",
-              "text": "Structured upper anchor balanced with fluid wide-leg lower volume",
-              "signalIds": [
-                "user.styleProfile.preferences.fitProportions",
-                "user.styleProfile.preferences.preferredFits"
-              ],
-              "knowledgeEntryIds": [
-                "gar_mockneck_black",
-                "gar_fluid_cocoon_wool_coat_heather_grey",
-                "gar_wide_trousers_black",
-                "gar_chelsea_boot_lug_sole_black",
-                "gar_leather_structured_tote_black"
-              ],
-              "factor": "silhouette_balance",
-              "authority": "USER_ENTERED",
-              "isAssumed": false
-            },
-            {
-              "reasonId": "rea_outfit_fluid_cold_cocoon_coat_01_1_1791972638757",
-              "text": "Tonal neutral palette ensures high versatility and effortless visual cohesion.",
+              "reasonId": "rea_outfit_korean_minimal_01_0_1797786145205",
+              "text": "Cropped upper proportion offset by expansive lower volume",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
                 "context.occasion"
               ],
               "knowledgeEntryIds": [
-                "gar_mockneck_black",
-                "gar_fluid_cocoon_wool_coat_heather_grey",
+                "gar_box_tee_white",
+                "gar_deconstructed_blazer_charcoal",
                 "gar_wide_trousers_black",
-                "gar_chelsea_boot_lug_sole_black",
-                "gar_leather_structured_tote_black"
+                "gar_chunky_derbies_black"
               ],
               "factor": "general",
               "authority": "USER_ENTERED",
               "isAssumed": false
             },
             {
-              "reasonId": "rea_outfit_fluid_cold_cocoon_coat_01_2_1791972638757",
+              "reasonId": "rea_outfit_korean_minimal_01_1_1797786145205",
+              "text": "Strong contrast between light and deep neutral values establishes crisp visual separation.",
+              "signalIds": [
+                "user.styleProfile.preferences.preferredStyleSlugs",
+                "context.occasion"
+              ],
+              "knowledgeEntryIds": [
+                "gar_box_tee_white",
+                "gar_deconstructed_blazer_charcoal",
+                "gar_wide_trousers_black",
+                "gar_chunky_derbies_black"
+              ],
+              "factor": "general",
+              "authority": "USER_ENTERED",
+              "isAssumed": false
+            },
+            {
+              "reasonId": "rea_outfit_korean_minimal_01_2_1797786145205",
               "text": "Aligned to Modern Office / Workplace formality.",
               "signalIds": [
                 "context.occasion",
                 "context.targetFormality"
               ],
               "knowledgeEntryIds": [
-                "gar_mockneck_black",
-                "gar_fluid_cocoon_wool_coat_heather_grey",
+                "gar_box_tee_white",
+                "gar_deconstructed_blazer_charcoal",
                 "gar_wide_trousers_black",
-                "gar_chelsea_boot_lug_sole_black",
-                "gar_leather_structured_tote_black",
+                "gar_chunky_derbies_black",
                 "occ_office"
               ],
               "factor": "occasion_fit",
@@ -810,7 +807,7 @@
             }
           ],
           "stylingAdvice": [
-            "Tucking the top defines the waistline and emphasizes the architectural drape of trousers."
+            "Accentuates waistline geometry and creates an elongated vertical lower line."
           ]
         },
         "hairStyle": {

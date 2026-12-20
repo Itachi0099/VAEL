@@ -153,7 +153,7 @@
     "looksCount": 3,
     "contextApplied": "Modern Office / Workplace",
     "vetoedCandidateCount": 42,
-    "evaluatedCandidateCount": 2244,
+    "evaluatedCandidateCount": 2360,
     "looks": [
       {
         "tier": "BEST_MATCH",
@@ -234,13 +234,13 @@
             },
             {
               "category": "accessory",
-              "subcategory": "bag",
-              "name": "Architectural Box-Calf Minimal Tote Bag (Black)",
-              "material": "Smooth Italian calfskin with microfiber lining",
-              "color": "black",
+              "subcategory": "belt",
+              "name": "1.25\" Vegetable-Tanned Bridle Leather Belt",
+              "material": "English bridle leather, solid brass buckle",
+              "color": "cognac-brown",
               "fit": "regular",
-              "modestyRating": "unrestricted",
-              "genderCoding": "androgynous",
+              "modestyRating": "standard",
+              "genderCoding": "unspecified",
               "layerPosition": 0
             }
           ],
@@ -290,7 +290,7 @@
           ],
           "traceableReasons": [
             {
-              "reasonId": "rea_gen_separates_boiled-wool-overshirt-charcoal_chunky-derbies-black_cocoon-wool-overcoat-grey_0_1791972639010",
+              "reasonId": "rea_gen_separates_boiled-wool-overshirt-charcoal_chunky-derbies-black_cocoon-wool-overcoat-grey_0_1797786145469",
               "text": "Directly mirrors your personal style axis coordinates.",
               "signalIds": [
                 "user.styleProfile.styleVector",
@@ -308,7 +308,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_gen_separates_boiled-wool-overshirt-charcoal_chunky-derbies-black_cocoon-wool-overcoat-grey_1_1791972639010",
+              "reasonId": "rea_gen_separates_boiled-wool-overshirt-charcoal_chunky-derbies-black_cocoon-wool-overcoat-grey_1_1797786145469",
               "text": "Longline architectural outerwear framing a streamlined linear base",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
@@ -325,7 +325,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_gen_separates_boiled-wool-overshirt-charcoal_chunky-derbies-black_cocoon-wool-overcoat-grey_2_1791972639010",
+              "reasonId": "rea_gen_separates_boiled-wool-overshirt-charcoal_chunky-derbies-black_cocoon-wool-overcoat-grey_2_1797786145469",
               "text": "Tonal neutral palette ensures high versatility and effortless visual cohesion.",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
@@ -492,7 +492,7 @@
           ],
           "traceableReasons": [
             {
-              "reasonId": "rea_gen_separates_boiled-wool-overshirt-charcoal_chunky-derbies-black_houndstooth-raglan-coat-grey_0_1791972639010",
+              "reasonId": "rea_gen_separates_boiled-wool-overshirt-charcoal_chunky-derbies-black_houndstooth-raglan-coat-grey_0_1797786145469",
               "text": "Directly mirrors your personal style axis coordinates.",
               "signalIds": [
                 "user.styleProfile.styleVector",
@@ -510,7 +510,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_gen_separates_boiled-wool-overshirt-charcoal_chunky-derbies-black_houndstooth-raglan-coat-grey_1_1791972639010",
+              "reasonId": "rea_gen_separates_boiled-wool-overshirt-charcoal_chunky-derbies-black_houndstooth-raglan-coat-grey_1_1797786145469",
               "text": "Longline architectural outerwear framing a streamlined linear base",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
@@ -527,7 +527,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_gen_separates_boiled-wool-overshirt-charcoal_chunky-derbies-black_houndstooth-raglan-coat-grey_2_1791972639010",
+              "reasonId": "rea_gen_separates_boiled-wool-overshirt-charcoal_chunky-derbies-black_houndstooth-raglan-coat-grey_2_1797786145469",
               "text": "Strong contrast between light and deep neutral values establishes crisp visual separation.",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
@@ -716,7 +716,7 @@
           ],
           "traceableReasons": [
             {
-              "reasonId": "rea_gen_separates_boucle-crewneck-taupe_chunky-derbies-black_houndstooth-raglan-coat-grey_0_1791972639014",
+              "reasonId": "rea_gen_separates_boucle-crewneck-taupe_chunky-derbies-black_houndstooth-raglan-coat-grey_0_1797786145474",
               "text": "Directly mirrors your personal style axis coordinates.",
               "signalIds": [
                 "user.styleProfile.styleVector",
@@ -734,7 +734,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_gen_separates_boucle-crewneck-taupe_chunky-derbies-black_houndstooth-raglan-coat-grey_1_1791972639014",
+              "reasonId": "rea_gen_separates_boucle-crewneck-taupe_chunky-derbies-black_houndstooth-raglan-coat-grey_1_1797786145474",
               "text": "Structured upper anchor balanced with fluid wide-leg lower volume",
               "signalIds": [
                 "user.styleProfile.preferences.fitProportions",
@@ -751,7 +751,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_gen_separates_boucle-crewneck-taupe_chunky-derbies-black_houndstooth-raglan-coat-grey_2_1791972639014",
+              "reasonId": "rea_gen_separates_boucle-crewneck-taupe_chunky-derbies-black_houndstooth-raglan-coat-grey_2_1797786145474",
               "text": "Strong contrast between light and deep neutral values establishes crisp visual separation.",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",

@@ -148,7 +148,7 @@
     "looksCount": 3,
     "contextApplied": "University / College Campus",
     "vetoedCandidateCount": 52,
-    "evaluatedCandidateCount": 1550,
+    "evaluatedCandidateCount": 2159,
     "looks": [
       {
         "tier": "BEST_MATCH",
@@ -280,7 +280,7 @@
           ],
           "traceableReasons": [
             {
-              "reasonId": "rea_outfit_fluid_hot_resort_linen_01_0_1791972638984",
+              "reasonId": "rea_outfit_fluid_hot_resort_linen_01_0_1797786145440",
               "text": "Directly mirrors your personal style axis coordinates.",
               "signalIds": [
                 "user.styleProfile.styleVector",
@@ -297,7 +297,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_outfit_fluid_hot_resort_linen_01_1_1791972638984",
+              "reasonId": "rea_outfit_fluid_hot_resort_linen_01_1_1797786145440",
               "text": "Contemporary dual-volume drape with intentional spatial presence",
               "signalIds": [
                 "user.styleProfile.preferences.fitProportions",
@@ -313,7 +313,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_outfit_fluid_hot_resort_linen_01_2_1791972638984",
+              "reasonId": "rea_outfit_fluid_hot_resort_linen_01_2_1797786145440",
               "text": "Tonal neutral palette ensures high versatility and effortless visual cohesion.",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
@@ -476,7 +476,7 @@
           ],
           "traceableReasons": [
             {
-              "reasonId": "rea_outfit_summer_linen_01_0_1791972638984",
+              "reasonId": "rea_outfit_summer_linen_01_0_1797786145440",
               "text": "Balanced regular configuration",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
@@ -492,7 +492,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_outfit_summer_linen_01_1_1791972638984",
+              "reasonId": "rea_outfit_summer_linen_01_1_1797786145440",
               "text": "Tonal neutral palette ensures high versatility and effortless visual cohesion.",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
@@ -508,7 +508,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_outfit_summer_linen_01_2_1791972638984",
+              "reasonId": "rea_outfit_summer_linen_01_2_1797786145440",
               "text": "Aligned to University / College Campus formality.",
               "signalIds": [
                 "context.occasion",
@@ -559,30 +559,30 @@
           "explanation": "Supported by verified user formality, confirmed climate, explicit style vector, and grooming inputs.",
           "toIncreaseConfidence": "Add specific footwear preferences to further personalize lower-leg grounding."
         },
-        "overallHarmonyScore": 0.9,
+        "overallHarmonyScore": 0.89,
         "reasons": [
           "Balanced regular configuration",
-          "Tonal neutral palette ensures high versatility and effortless visual cohesion.",
+          "Strong contrast between light and deep neutral values establishes crisp visual separation.",
           "Aligned to University / College Campus formality."
         ],
         "cautions": [
           "May hold moisture under high humidity."
         ],
         "outfit": {
-          "id": "gen_separates_slub-linen-tee-natural_suede-espadrilles-sand",
-          "title": "Relaxed Slub Linen Tee & Jute-Sole Suede Espadrilles (Sand)",
-          "primaryStyleSlug": "korean-minimal",
+          "id": "gen_separates_airy-modal-lounge-tee-black_suede-espadrilles-sand",
+          "title": "Airy Featherweight Modal Lounge Tee (Black) & Jute-Sole Suede Espadrilles (Sand)",
+          "primaryStyleSlug": "casual",
           "formality": 2,
-          "score": 0.9,
+          "score": 0.89,
           "items": [
             {
               "category": "top",
               "subcategory": "t-shirt",
-              "name": "Relaxed Slub Linen Tee",
-              "material": "100% Belgian slub linen jersey",
-              "color": "natural-flax",
+              "name": "Airy Featherweight Modal Lounge Tee (Black)",
+              "material": "140gsm ultra-breathable TENCEL modal jersey",
+              "color": "pitch-black",
               "fit": "relaxed",
-              "modestyRating": "standard",
+              "modestyRating": "covered-both",
               "genderCoding": "androgynous",
               "layerPosition": 0
             },
@@ -646,8 +646,8 @@
             {
               "category": "style_affinity",
               "weight": 3.5,
-              "score": 0.79,
-              "reason": "Coordinate affinity (79%) with your 10D style vector."
+              "score": 0.71,
+              "reason": "Coordinate affinity (71%) with your 10D style vector."
             },
             {
               "category": "silhouette_balance",
@@ -658,8 +658,8 @@
             {
               "category": "color_harmony",
               "weight": 3,
-              "score": 0.92,
-              "reason": "Color story: tonal-neutral"
+              "score": 0.94,
+              "reason": "Color story: strong-contrast"
             },
             {
               "category": "occasion_fit",
@@ -688,14 +688,14 @@
           ],
           "traceableReasons": [
             {
-              "reasonId": "rea_gen_separates_slub-linen-tee-natural_suede-espadrilles-sand_0_1791972638990",
+              "reasonId": "rea_gen_separates_airy-modal-lounge-tee-black_suede-espadrilles-sand_0_1797786145448",
               "text": "Balanced regular configuration",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
                 "context.occasion"
               ],
               "knowledgeEntryIds": [
-                "gar_linen_tee_natural",
+                "gar_breathable_modal_lounge_tee_black",
                 "gar_linen_drawstring_ecru",
                 "gar_suede_espadrilles_sand"
               ],
@@ -704,14 +704,14 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_gen_separates_slub-linen-tee-natural_suede-espadrilles-sand_1_1791972638990",
-              "text": "Tonal neutral palette ensures high versatility and effortless visual cohesion.",
+              "reasonId": "rea_gen_separates_airy-modal-lounge-tee-black_suede-espadrilles-sand_1_1797786145448",
+              "text": "Strong contrast between light and deep neutral values establishes crisp visual separation.",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
                 "context.occasion"
               ],
               "knowledgeEntryIds": [
-                "gar_linen_tee_natural",
+                "gar_breathable_modal_lounge_tee_black",
                 "gar_linen_drawstring_ecru",
                 "gar_suede_espadrilles_sand"
               ],
@@ -720,14 +720,14 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_gen_separates_slub-linen-tee-natural_suede-espadrilles-sand_2_1791972638990",
+              "reasonId": "rea_gen_separates_airy-modal-lounge-tee-black_suede-espadrilles-sand_2_1797786145448",
               "text": "Aligned to University / College Campus formality.",
               "signalIds": [
                 "context.occasion",
                 "context.targetFormality"
               ],
               "knowledgeEntryIds": [
-                "gar_linen_tee_natural",
+                "gar_breathable_modal_lounge_tee_black",
                 "gar_linen_drawstring_ecru",
                 "gar_suede_espadrilles_sand",
                 "occ_college"

@@ -295,7 +295,7 @@
           ],
           "traceableReasons": [
             {
-              "reasonId": "rea_outfit_korean_minimal_01_0_1791972639189",
+              "reasonId": "rea_outfit_korean_minimal_01_0_1797786145655",
               "text": "Cropped upper proportion offset by expansive lower volume",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
@@ -312,7 +312,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_outfit_korean_minimal_01_1_1791972639189",
+              "reasonId": "rea_outfit_korean_minimal_01_1_1797786145655",
               "text": "Strong contrast between light and deep neutral values establishes crisp visual separation.",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
@@ -329,7 +329,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_outfit_korean_minimal_01_2_1791972639189",
+              "reasonId": "rea_outfit_korean_minimal_01_2_1797786145655",
               "text": "Echoes your undertone through face-adjacent tonal harmony.",
               "signalIds": [
                 "user.styleProfile.preferences.userConfirmedUndertone",
@@ -501,7 +501,7 @@
           ],
           "traceableReasons": [
             {
-              "reasonId": "rea_outfit_fluid_cold_cocoon_coat_01_0_1791972639189",
+              "reasonId": "rea_outfit_fluid_cold_cocoon_coat_01_0_1797786145655",
               "text": "Structured upper anchor balanced with fluid wide-leg lower volume",
               "signalIds": [
                 "user.styleProfile.preferences.fitProportions",
@@ -519,7 +519,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_outfit_fluid_cold_cocoon_coat_01_1_1791972639189",
+              "reasonId": "rea_outfit_fluid_cold_cocoon_coat_01_1_1797786145655",
               "text": "Tonal neutral palette ensures high versatility and effortless visual cohesion.",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
@@ -537,7 +537,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_outfit_fluid_cold_cocoon_coat_01_2_1791972639189",
+              "reasonId": "rea_outfit_fluid_cold_cocoon_coat_01_2_1797786145655",
               "text": "Echoes your undertone through face-adjacent tonal harmony.",
               "signalIds": [
                 "user.styleProfile.preferences.userConfirmedUndertone",
@@ -732,7 +732,7 @@
           ],
           "traceableReasons": [
             {
-              "reasonId": "rea_outfit_fluid_cold_formal_tunic_01_0_1791972639189",
+              "reasonId": "rea_outfit_fluid_cold_formal_tunic_01_0_1797786145655",
               "text": "Directly mirrors your personal style axis coordinates.",
               "signalIds": [
                 "user.styleProfile.styleVector",
@@ -750,7 +750,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_outfit_fluid_cold_formal_tunic_01_1_1791972639189",
+              "reasonId": "rea_outfit_fluid_cold_formal_tunic_01_1_1797786145655",
               "text": "Balanced regular configuration",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
@@ -767,7 +767,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_outfit_fluid_cold_formal_tunic_01_2_1791972639189",
+              "reasonId": "rea_outfit_fluid_cold_formal_tunic_01_2_1797786145655",
               "text": "Tonal neutral palette ensures high versatility and effortless visual cohesion.",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",

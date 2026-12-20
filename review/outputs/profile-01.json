@@ -145,10 +145,10 @@
             },
             {
               "category": "accessory",
-              "subcategory": "bag",
-              "name": "Architectural Canvas & Saddle Leather Tote",
-              "material": "24oz heavyweight cotton canvas with bridle leather trim",
-              "color": "ecru-black",
+              "subcategory": "jewelry",
+              "name": "4mm Solid Sterling Silver Curb Chain",
+              "material": "solid 925 sterling silver",
+              "color": "polished-silver",
               "fit": "regular",
               "modestyRating": "standard",
               "genderCoding": "androgynous",
@@ -183,7 +183,7 @@
           ],
           "traceableReasons": [
             {
-              "reasonId": "rea_outfit_feminine_casual_modest_knit_maxi_01_0_1791972638677",
+              "reasonId": "rea_outfit_feminine_casual_modest_knit_maxi_01_0_1797786145111",
               "text": "Directly mirrors your personal style axis coordinates.",
               "signalIds": [
                 "user.styleProfile.styleVector",
@@ -201,7 +201,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_outfit_feminine_casual_modest_knit_maxi_01_1_1791972638677",
+              "reasonId": "rea_outfit_feminine_casual_modest_knit_maxi_01_1_1797786145111",
               "text": "Monolithic vertical cadence: longline outer architectural frame over full-length dress",
               "signalIds": [
                 "user.styleProfile.preferences.fitProportions",
@@ -218,7 +218,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_outfit_feminine_casual_modest_knit_maxi_01_2_1791972638677",
+              "reasonId": "rea_outfit_feminine_casual_modest_knit_maxi_01_2_1797786145111",
               "text": "Tonal neutral palette ensures high versatility and effortless visual cohesion.",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
@@ -351,7 +351,7 @@
           ],
           "traceableReasons": [
             {
-              "reasonId": "rea_outfit_feminine_cowl_trousers_separates_01_0_1791972638677",
+              "reasonId": "rea_outfit_feminine_cowl_trousers_separates_01_0_1797786145111",
               "text": "Directly mirrors your personal style axis coordinates.",
               "signalIds": [
                 "user.styleProfile.styleVector",
@@ -368,7 +368,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_outfit_feminine_cowl_trousers_separates_01_1_1791972638677",
+              "reasonId": "rea_outfit_feminine_cowl_trousers_separates_01_1_1797786145111",
               "text": "Structured upper anchor balanced with fluid wide-leg lower volume",
               "signalIds": [
                 "user.styleProfile.preferences.fitProportions",
@@ -384,7 +384,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_outfit_feminine_cowl_trousers_separates_01_2_1791972638677",
+              "reasonId": "rea_outfit_feminine_cowl_trousers_separates_01_2_1797786145111",
               "text": "Tonal neutral palette ensures high versatility and effortless visual cohesion.",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
@@ -500,13 +500,13 @@
             },
             {
               "category": "accessory",
-              "subcategory": "bag",
-              "name": "Architectural Box-Calf Minimal Tote Bag (Black)",
-              "material": "Smooth Italian calfskin with microfiber lining",
-              "color": "black",
+              "subcategory": "belt",
+              "name": "1.25\" Vegetable-Tanned Bridle Leather Belt",
+              "material": "English bridle leather, solid brass buckle",
+              "color": "cognac-brown",
               "fit": "regular",
-              "modestyRating": "unrestricted",
-              "genderCoding": "androgynous",
+              "modestyRating": "standard",
+              "genderCoding": "unspecified",
               "layerPosition": 0
             }
           ],
@@ -532,7 +532,7 @@
           ],
           "traceableReasons": [
             {
-              "reasonId": "rea_gen_onepiece_architectural-poplin-shirt-dress-white_backless-leather-mules-black_cocoon-wool-overcoat-grey_0_1791972638698",
+              "reasonId": "rea_gen_onepiece_architectural-poplin-shirt-dress-white_backless-leather-mules-black_cocoon-wool-overcoat-grey_0_1797786145132",
               "text": "Directly mirrors your personal style axis coordinates.",
               "signalIds": [
                 "user.styleProfile.styleVector",
@@ -549,7 +549,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_gen_onepiece_architectural-poplin-shirt-dress-white_backless-leather-mules-black_cocoon-wool-overcoat-grey_1_1791972638698",
+              "reasonId": "rea_gen_onepiece_architectural-poplin-shirt-dress-white_backless-leather-mules-black_cocoon-wool-overcoat-grey_1_1797786145132",
               "text": "Monolithic vertical cadence: longline outer architectural frame over full-length dress",
               "signalIds": [
                 "user.styleProfile.preferences.fitProportions",
@@ -565,7 +565,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_gen_onepiece_architectural-poplin-shirt-dress-white_backless-leather-mules-black_cocoon-wool-overcoat-grey_2_1791972638698",
+              "reasonId": "rea_gen_onepiece_architectural-poplin-shirt-dress-white_backless-leather-mules-black_cocoon-wool-overcoat-grey_2_1797786145132",
               "text": "Strong contrast between light and deep neutral values establishes crisp visual separation.",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",

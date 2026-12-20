@@ -161,7 +161,7 @@
     "looksCount": 3,
     "contextApplied": "Job Interview",
     "vetoedCandidateCount": 56,
-    "evaluatedCandidateCount": 726,
+    "evaluatedCandidateCount": 952,
     "looks": [
       {
         "tier": "BEST_MATCH",
@@ -179,8 +179,8 @@
         ],
         "cautions": [],
         "outfit": {
-          "id": "gen_separates_fluid-camp-shirt-ecru_backless-leather-mules-black_unlined-linen-silk-blazer-tobacco",
-          "title": "Boxy Draped Silk-Tencel Camp-Collar Shirt (Ecru) & Square-Toe Backless Leather Mules",
+          "id": "gen_separates_fluid-camp-shirt-ecru_fluid-woven-leather-loafers-black_unlined-linen-silk-blazer-tobacco",
+          "title": "Boxy Draped Silk-Tencel Camp-Collar Shirt (Ecru) & Breathable Hand-Woven Nappa Leather Loafers (Black)",
           "primaryStyleSlug": "minimal",
           "formality": 4,
           "score": 0.91,
@@ -220,9 +220,9 @@
             },
             {
               "category": "footwear",
-              "subcategory": "mules",
-              "name": "Square-Toe Backless Leather Mules",
-              "material": "smooth calf leather, stacked heel",
+              "subcategory": "loafers",
+              "name": "Breathable Hand-Woven Nappa Leather Loafers (Black)",
+              "material": "Interwoven lambskin nappa with flexible leather sole",
               "color": "black",
               "fit": "regular",
               "modestyRating": "standard",
@@ -298,7 +298,7 @@
           ],
           "traceableReasons": [
             {
-              "reasonId": "rea_gen_separates_fluid-camp-shirt-ecru_backless-leather-mules-black_unlined-linen-silk-blazer-tobacco_0_1791972639220",
+              "reasonId": "rea_gen_separates_fluid-camp-shirt-ecru_fluid-woven-leather-loafers-black_unlined-linen-silk-blazer-tobacco_0_1797786145691",
               "text": "Directly mirrors your personal style axis coordinates.",
               "signalIds": [
                 "user.styleProfile.styleVector",
@@ -308,7 +308,7 @@
                 "gar_fluid_camp_shirt_ecru",
                 "gar_masculine_tropical_wool_trousers_charcoal",
                 "gar_masculine_unlined_linen_silk_blazer_tobacco",
-                "gar_leather_mules_black",
+                "gar_fluid_woven_loafers_black",
                 "style_minimal"
               ],
               "factor": "style_affinity",
@@ -316,7 +316,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_gen_separates_fluid-camp-shirt-ecru_backless-leather-mules-black_unlined-linen-silk-blazer-tobacco_1_1791972639220",
+              "reasonId": "rea_gen_separates_fluid-camp-shirt-ecru_fluid-woven-leather-loafers-black_unlined-linen-silk-blazer-tobacco_1_1797786145691",
               "text": "Inverse silhouette pairing: upper volumetric emphasis with streamlined lower anchor",
               "signalIds": [
                 "user.styleProfile.preferences.fitProportions",
@@ -326,14 +326,14 @@
                 "gar_fluid_camp_shirt_ecru",
                 "gar_masculine_tropical_wool_trousers_charcoal",
                 "gar_masculine_unlined_linen_silk_blazer_tobacco",
-                "gar_leather_mules_black"
+                "gar_fluid_woven_loafers_black"
               ],
               "factor": "silhouette_balance",
               "authority": "USER_ENTERED",
               "isAssumed": false
             },
             {
-              "reasonId": "rea_gen_separates_fluid-camp-shirt-ecru_backless-leather-mules-black_unlined-linen-silk-blazer-tobacco_2_1791972639220",
+              "reasonId": "rea_gen_separates_fluid-camp-shirt-ecru_fluid-woven-leather-loafers-black_unlined-linen-silk-blazer-tobacco_2_1797786145691",
               "text": "Strong contrast between light and deep neutral values establishes crisp visual separation.",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
@@ -343,7 +343,7 @@
                 "gar_fluid_camp_shirt_ecru",
                 "gar_masculine_tropical_wool_trousers_charcoal",
                 "gar_masculine_unlined_linen_silk_blazer_tobacco",
-                "gar_leather_mules_black"
+                "gar_fluid_woven_loafers_black"
               ],
               "factor": "general",
               "authority": "USER_ENTERED",
@@ -392,8 +392,8 @@
         ],
         "cautions": [],
         "outfit": {
-          "id": "gen_separates_fluid-camp-shirt-ecru_backless-leather-mules-black_unlined-tropical-hopsack-blazer-navy",
-          "title": "Boxy Draped Silk-Tencel Camp-Collar Shirt (Ecru) & Square-Toe Backless Leather Mules",
+          "id": "gen_separates_fluid-camp-shirt-ecru_fluid-woven-leather-loafers-black_unlined-tropical-hopsack-blazer-navy",
+          "title": "Boxy Draped Silk-Tencel Camp-Collar Shirt (Ecru) & Breathable Hand-Woven Nappa Leather Loafers (Black)",
           "primaryStyleSlug": "minimal",
           "formality": 4,
           "score": 0.91,
@@ -433,9 +433,9 @@
             },
             {
               "category": "footwear",
-              "subcategory": "mules",
-              "name": "Square-Toe Backless Leather Mules",
-              "material": "smooth calf leather, stacked heel",
+              "subcategory": "loafers",
+              "name": "Breathable Hand-Woven Nappa Leather Loafers (Black)",
+              "material": "Interwoven lambskin nappa with flexible leather sole",
               "color": "black",
               "fit": "regular",
               "modestyRating": "standard",
@@ -500,7 +500,7 @@
           ],
           "traceableReasons": [
             {
-              "reasonId": "rea_gen_separates_fluid-camp-shirt-ecru_backless-leather-mules-black_unlined-tropical-hopsack-blazer-navy_0_1791972639220",
+              "reasonId": "rea_gen_separates_fluid-camp-shirt-ecru_fluid-woven-leather-loafers-black_unlined-tropical-hopsack-blazer-navy_0_1797786145691",
               "text": "Directly mirrors your personal style axis coordinates.",
               "signalIds": [
                 "user.styleProfile.styleVector",
@@ -510,7 +510,7 @@
                 "gar_fluid_camp_shirt_ecru",
                 "gar_masculine_tropical_wool_trousers_charcoal",
                 "gar_masculine_unlined_hopsack_blazer_navy",
-                "gar_leather_mules_black",
+                "gar_fluid_woven_loafers_black",
                 "style_minimal"
               ],
               "factor": "style_affinity",
@@ -518,7 +518,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_gen_separates_fluid-camp-shirt-ecru_backless-leather-mules-black_unlined-tropical-hopsack-blazer-navy_1_1791972639220",
+              "reasonId": "rea_gen_separates_fluid-camp-shirt-ecru_fluid-woven-leather-loafers-black_unlined-tropical-hopsack-blazer-navy_1_1797786145691",
               "text": "Inverse silhouette pairing: upper volumetric emphasis with streamlined lower anchor",
               "signalIds": [
                 "user.styleProfile.preferences.fitProportions",
@@ -528,14 +528,14 @@
                 "gar_fluid_camp_shirt_ecru",
                 "gar_masculine_tropical_wool_trousers_charcoal",
                 "gar_masculine_unlined_hopsack_blazer_navy",
-                "gar_leather_mules_black"
+                "gar_fluid_woven_loafers_black"
               ],
               "factor": "silhouette_balance",
               "authority": "USER_ENTERED",
               "isAssumed": false
             },
             {
-              "reasonId": "rea_gen_separates_fluid-camp-shirt-ecru_backless-leather-mules-black_unlined-tropical-hopsack-blazer-navy_2_1791972639220",
+              "reasonId": "rea_gen_separates_fluid-camp-shirt-ecru_fluid-woven-leather-loafers-black_unlined-tropical-hopsack-blazer-navy_2_1797786145691",
               "text": "Strong contrast between light and deep neutral values establishes crisp visual separation.",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
@@ -545,7 +545,7 @@
                 "gar_fluid_camp_shirt_ecru",
                 "gar_masculine_tropical_wool_trousers_charcoal",
                 "gar_masculine_unlined_hopsack_blazer_navy",
-                "gar_leather_mules_black"
+                "gar_fluid_woven_loafers_black"
               ],
               "factor": "general",
               "authority": "USER_ENTERED",
@@ -730,7 +730,7 @@
           ],
           "traceableReasons": [
             {
-              "reasonId": "rea_outfit_masculine_tropical_wool_hopsack_interview_01_0_1791972639218",
+              "reasonId": "rea_outfit_masculine_tropical_wool_hopsack_interview_01_0_1797786145686",
               "text": "Harmonious classic proportion with uniform clean linear cadence",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
@@ -747,7 +747,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_outfit_masculine_tropical_wool_hopsack_interview_01_1_1791972639218",
+              "reasonId": "rea_outfit_masculine_tropical_wool_hopsack_interview_01_1_1797786145686",
               "text": "Harmonious balance across complementary tonal depths.",
               "signalIds": [
                 "user.styleProfile.preferences.fitProportions",
@@ -764,7 +764,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_outfit_masculine_tropical_wool_hopsack_interview_01_2_1791972639218",
+              "reasonId": "rea_outfit_masculine_tropical_wool_hopsack_interview_01_2_1797786145686",
               "text": "Neutral tonal temperature balance relative to undertone.",
               "signalIds": [
                 "user.styleProfile.preferences.fitProportions",
