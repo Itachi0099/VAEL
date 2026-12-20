@@ -1,18 +1,41 @@
 # VAEL
 
-> **Personal Styling System & Curated Visual Architecture**  
-> *"Personal styling, explained. Your style, interpreted."*
+VAEL recommends complete looks: an outfit, a haircut and a grooming style, each with the reasons behind it. You describe yourself and the occasion: style direction, undertone, modesty, hair, climate and dress code. A rule-based engine scores the catalog and returns three distinct looks:
 
-VAEL is an editorial personal styling system and deterministic recommendation engine. Rather than generating synthetic imagery or offering generic chatbot prose, VAEL analyzes how an individual presents themselves—synthesizing facial geometry, hair texture, body line, textile physics, climate constraints, and personal aesthetics into coherent, elevated complete looks.
+- **Safe** stays inside your comfort zone.
+- **Best match** scores highest overall.
+- **Stretch** pushes one step further while respecting the dress code.
 
+**[Open the live demo](https://vael-eight.vercel.app)**
 
-Live Deployment: [https://vael-eight.vercel.app](https://vael-eight.vercel.app)
+![VAEL showing three looks, Best match, Safe and Stretch, each with outfit, hair, grooming and reasons](screenshots/06_look_card_confidence_assumed.png)
 
----
+## Project status
+
+| Area | Current state |
+| --- | --- |
+| Recommendation engine | Rule-based and deterministic. Same input, same output. No generative model. |
+| Image analysis | **Not implemented.** `/api/vision/analyze` uses `MockVisualAnalyzer`, a development stub that cycles preset profiles. It does not read photos. |
+| Persistence | In memory (`src/core/persistence/memory-store.ts`). Profiles and feedback reset when the server restarts. |
+| Feedback learning | Partly built. Five feedback tests are skipped and deferred to R1.3. |
+| Catalog | 268 garments, 40 hairstyles, 20 grooming styles, 12 occasions, 10 style archetypes. |
+| Licence | Proprietary. Not open source. |
+
+## Example
+
+Input: an evening wedding guest in hot weather, with modesty set to cover arms and legs, a neutral undertone and an androgynous style expression. Output from the current engine, generated with `npm run export:review` (profile 05). The engine checked 1,845 candidate outfits and ruled out 55.
+
+| Tier | Score | Outfit | Hair · Grooming |
+| --- | --- | --- | --- |
+| Best match | 0.92 | Silk-cotton band-collar shirt (ivory), fluid crepe drawstring trousers, woven nappa loafers, pearl drop earrings, calfskin belt | Textured French crop · 3-day stubble |
+| Safe | 0.92 | Same shirt and trousers, unstructured linen blazer (sand), woven nappa loafers, pearl drop earrings | Same |
+| Stretch | 0.88 | Same base, linen blazer, padded leather slide mules, acetate sunglasses, two leather totes | Same |
+
+Each look also returns reasons, cautions and a confidence state. In this example all three tiers share the same three reasons, and Stretch includes two tote bags. Both are known rough edges in tier-specific explanations and accessory selection.
 
 ## Architectural Principles
 
-VAEL enforces a strict separation of concerns across visual perception, deterministic fashion knowledge, and user taste:
+The code separates visual input, fashion rules and user taste. The visual layer is currently a stub (see [Project status](#project-status)).
 
 ```
 UI (Minimalist Monochrome Editorial Interface)
@@ -29,7 +52,7 @@ PERSISTENCE (Decoupled Repositories & In-Memory Store)
 ```
 
 The system separates:
-1. **Observed Visual Geometry**: Objective facial structure, follicular density, and bodily proportions.
+1. **Visual profile**: face shape, hair texture and density, and body proportions. The schema exists, but today these values come from user input or the mock analyzer.
 2. **Deterministic Fashion Physics**: Thermal airflow limits, moisture boundaries, volumetric balancing, and dress codes.
 3. **Explicit User Taste & Evidence Authority**: 5-tier authority hierarchy (`USER_CONFIRMED` > `USER_ENTERED` > `LEARNED_FEEDBACK` > `VISION` > `DEFAULT`).
 4. **Transparent Explainability**: Every recommendation factor links to verifiable signal IDs and knowledge entries with non-judgmental editorial language.
@@ -60,22 +83,30 @@ For every context and profile, VAEL curates three distinct, purposeful perspecti
 
 ## Catalog & Knowledge Registry
 
-- **203 Curated Garments**: 54 tops, 40 bottoms, 34 outerwear, 15 one-piece, 35 footwear, and 25 accessories with comprehensive physical and thermal attributes.
-- **40 Distinct Hairstyles**: Reconciled across straight, wavy, curly, and coily textures spanning buzz, short, medium, shoulder, and long lengths up to formality 5.
-- **20 Grooming & Beard Styles**: Clean-shaven to full sculpted silhouettes with follicular density matching.
-- **12 Occasions & 37 Formality Bands**: From everyday casual to black-tie gala and bespoke ceremonial events.
-- **10 Core Style Archetypes**: Minimal, Korean Minimal, Smart Casual, Old Money, Streetwear, Techwear, Workwear, Dark Academia, Vintage, and Formal.
+Counted from `npx tsx scripts/export-registry.ts` on 2026-12-20:
+
+- **268 garments**: 60 tops, 67 bottoms, 36 outerwear, 38 one-piece, 42 footwear and 25 accessories, each with formality, fit, silhouette, colour and climate attributes.
+- **40 hairstyles** across straight, wavy, curly and coily textures, from buzz to long.
+- **20 grooming and beard styles**, from clean-shaven to full beards.
+- **12 occasions**, from everyday casual to black tie.
+- **10 style archetypes**: Minimal, Korean Minimal, Smart Casual, Old Money, Streetwear, Techwear, Workwear, Dark Academia, Vintage and Formal.
 
 ---
 
-## Verification & Quality Standards
+## Verification
 
-VAEL adheres to rigorous mathematical and behavioral testing criteria:
+These checks test the engine against its own rules: coverage, dress-code and climate gates, precedence and wording. They do not measure whether real people find the looks good. No user study has been run.
 
-- **Metric v3 Strict Grid Sweep**: Evaluates foundation pieces across 2,960 grid cells (4 style expressions $\times$ 37 occasion-formality pairs $\times$ 5 temperature bands $\times$ 2 conditions $\times$ 2 modesty levels), achieving **100.0% pass rate** (2,960/2,960 cells) with $\ge 90\%$ passing looks per group.
-- **Separates Ratio**: Feminine looks maintain $\ge 40\%$ separates (870 separates vs 1,294 one-pieces across 2,220 looks).
-- **Golden Test Suite**: 138 automated unit and integration tests verifying climate gates, precedence hierarchy, and input sensitivities with zero weak assertions (`toBeDefined` or `length > 0` alone).
-- **Zero Banned Language**: Strict regex guardrails prevent corrective, hiding, or slimming terminology across all generated text.
+| Check | Command | Result on 2026-12-20 |
+| --- | --- | --- |
+| Unit and integration tests | `npm test` | 152 passed, 6 skipped (deferred to R1.3), 16 files |
+| Evaluation scenarios | `npm run eval` | 45 of 45 scenarios, 72 of 72 assertions |
+| Coverage sweep | `npx tsx scripts/coverage-sweep.ts` | 2,880 of 2,880 cells return three looks (4 style expressions × 36 occasion-formality pairs × 5 temperature bands × 2 conditions × 2 modesty levels) |
+| Separates share | same sweep | 1,113 of 2,160 feminine looks (51.5%) use separates rather than one-pieces |
+| Types | `npm run typecheck` | exit 0 |
+| Production build | `npm run build` | exit 0 |
+
+The sweep and export scripts rewrite files in `reports/` and `review/`.
 
 ---
 
@@ -106,7 +137,7 @@ vael/
 
 ### Prerequisites
 
-- Node.js (v20+ or v26+)
+- Node.js 20 or newer
 - npm
 
 ### Installation
