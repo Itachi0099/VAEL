@@ -1166,13 +1166,20 @@ export class VaelStylingEngine {
           ? Math.abs(a.formality - evaluation.outfit.formality) - Math.abs(b.formality - evaluation.outfit.formality)
           : a.slug.localeCompare(b.slug)
       );
-      for (let i = 0; i < Math.min(needed, eligibleAccs.length); i++) {
+      // One accessory per subcategory: a look should not carry two bags or two belts.
+      const usedAccessoryTypes = new Set(currentAccessories.map((i) => i.garment.subcategory));
+      let added = 0;
+      for (const acc of eligibleAccs) {
+        if (added >= needed) break;
+        if (usedAccessoryTypes.has(acc.subcategory)) continue;
         items.push({
-          garment: eligibleAccs[i],
+          garment: acc,
           layerPosition: 0,
           stylingNote: 'Curated editorial accessory accent',
         });
-        existingGarmentIds.add(eligibleAccs[i].id);
+        existingGarmentIds.add(acc.id);
+        usedAccessoryTypes.add(acc.subcategory);
+        added++;
       }
     }
 
