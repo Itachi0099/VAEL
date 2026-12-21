@@ -180,7 +180,7 @@
     "looksCount": 3,
     "contextApplied": "Job Interview",
     "vetoedCandidateCount": 33,
-    "evaluatedCandidateCount": 4942,
+    "evaluatedCandidateCount": 6472,
     "looks": [
       {
         "tier": "BEST_MATCH",
@@ -317,7 +317,7 @@
           ],
           "traceableReasons": [
             {
-              "reasonId": "rea_gen_separates_band-collar-shirt-ivory_block-heel-calfskin-boots-black_houndstooth-raglan-coat-grey_0_1791972638874",
+              "reasonId": "rea_gen_separates_band-collar-shirt-ivory_block-heel-calfskin-boots-black_houndstooth-raglan-coat-grey_0_1797786145345",
               "text": "Directly mirrors your personal style axis coordinates.",
               "signalIds": [
                 "user.styleProfile.styleVector",
@@ -335,7 +335,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_gen_separates_band-collar-shirt-ivory_block-heel-calfskin-boots-black_houndstooth-raglan-coat-grey_1_1791972638874",
+              "reasonId": "rea_gen_separates_band-collar-shirt-ivory_block-heel-calfskin-boots-black_houndstooth-raglan-coat-grey_1_1797786145345",
               "text": "Longline architectural outerwear framing a streamlined linear base",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
@@ -352,7 +352,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_gen_separates_band-collar-shirt-ivory_block-heel-calfskin-boots-black_houndstooth-raglan-coat-grey_2_1791972638874",
+              "reasonId": "rea_gen_separates_band-collar-shirt-ivory_block-heel-calfskin-boots-black_houndstooth-raglan-coat-grey_2_1797786145345",
               "text": "Strong contrast between light and deep neutral values establishes crisp visual separation.",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
@@ -522,7 +522,7 @@
           ],
           "traceableReasons": [
             {
-              "reasonId": "rea_gen_separates_band-collar-shirt-ivory_block-heel-suede-mules-taupe_houndstooth-raglan-coat-grey_0_1791972638874",
+              "reasonId": "rea_gen_separates_band-collar-shirt-ivory_block-heel-suede-mules-taupe_houndstooth-raglan-coat-grey_0_1797786145345",
               "text": "Directly mirrors your personal style axis coordinates.",
               "signalIds": [
                 "user.styleProfile.styleVector",
@@ -540,7 +540,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_gen_separates_band-collar-shirt-ivory_block-heel-suede-mules-taupe_houndstooth-raglan-coat-grey_1_1791972638874",
+              "reasonId": "rea_gen_separates_band-collar-shirt-ivory_block-heel-suede-mules-taupe_houndstooth-raglan-coat-grey_1_1797786145345",
               "text": "Longline architectural outerwear framing a streamlined linear base",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
@@ -557,7 +557,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_gen_separates_band-collar-shirt-ivory_block-heel-suede-mules-taupe_houndstooth-raglan-coat-grey_2_1791972638874",
+              "reasonId": "rea_gen_separates_band-collar-shirt-ivory_block-heel-suede-mules-taupe_houndstooth-raglan-coat-grey_2_1797786145345",
               "text": "Strong contrast between light and deep neutral values establishes crisp visual separation.",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
@@ -619,8 +619,8 @@
         ],
         "cautions": [],
         "outfit": {
-          "id": "gen_separates_asymmetric-draped-wrap-blouse-ecru_backless-leather-mules-black_houndstooth-raglan-coat-grey",
-          "title": "Asymmetric Draped Georgette Wrap Blouse & Square-Toe Backless Leather Mules",
+          "id": "gen_separates_asymmetric-draped-wrap-blouse-ecru_block-heel-calfskin-boots-black_bonded-mac-coat-black",
+          "title": "Asymmetric Draped Georgette Wrap Blouse & 50mm Block-Heel Glove Calfskin Ankle Boots (Black)",
           "primaryStyleSlug": "korean-minimal",
           "formality": 4,
           "score": 0.9,
@@ -639,34 +639,34 @@
             {
               "category": "bottom",
               "subcategory": "skirt",
-              "name": "Tiered Silk Habotai Maxi Skirt (Black)",
-              "material": "100% washed silk habotai, cotton voile lining",
+              "name": "Structured Wool Crepe A-Line Maxi Skirt (Black)",
+              "material": "300gsm double wool crepe",
               "color": "black",
               "fit": "regular",
-              "modestyRating": "high-coverage",
+              "modestyRating": "covered-both",
               "genderCoding": "feminine",
               "layerPosition": 0
             },
             {
               "category": "outerwear",
               "subcategory": "overcoat",
-              "name": "Oversized Houndstooth Raglan Coat",
-              "material": "heavy British wool tweed",
-              "color": "black-and-white-houndstooth",
-              "fit": "oversized",
+              "name": "Minimalist Bonded Cotton Mac Coat",
+              "material": "rubberized bonded cotton twill",
+              "color": "jet-black",
+              "fit": "regular",
               "modestyRating": "high-coverage",
               "genderCoding": "androgynous",
               "layerPosition": 1
             },
             {
               "category": "footwear",
-              "subcategory": "mules",
-              "name": "Square-Toe Backless Leather Mules",
-              "material": "smooth calf leather, stacked heel",
+              "subcategory": "boots",
+              "name": "50mm Block-Heel Glove Calfskin Ankle Boots (Black)",
+              "material": "Soft Italian glove calfskin with leather sole",
               "color": "black",
-              "fit": "regular",
-              "modestyRating": "standard",
-              "genderCoding": "androgynous",
+              "fit": "tailored",
+              "modestyRating": "covered-both",
+              "genderCoding": "feminine",
               "layerPosition": 0
             },
             {
@@ -737,7 +737,7 @@
             {
               "category": "expression_affinity",
               "weight": 1,
-              "score": 0.65,
+              "score": 0.725,
               "reason": "Soft expression alignment with feminine presentation preference."
             },
             {
@@ -749,7 +749,7 @@
           ],
           "traceableReasons": [
             {
-              "reasonId": "rea_gen_separates_asymmetric-draped-wrap-blouse-ecru_backless-leather-mules-black_houndstooth-raglan-coat-grey_0_1791972638884",
+              "reasonId": "rea_gen_separates_asymmetric-draped-wrap-blouse-ecru_block-heel-calfskin-boots-black_bonded-mac-coat-black_0_1797786145330",
               "text": "Longline architectural outerwear framing a streamlined linear base",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
@@ -757,16 +757,16 @@
               ],
               "knowledgeEntryIds": [
                 "gar_draped_wrap_blouse_ecru",
-                "gar_feminine_silk_habotai_tiered_skirt_black",
-                "gar_houndstooth_raglan_coat",
-                "gar_leather_mules_black"
+                "gar_wool_crepe_a_line_maxi_skirt_black",
+                "gar_mac_coat_waterproof_black",
+                "gar_feminine_heeled_ankle_boots_black"
               ],
               "factor": "general",
               "authority": "USER_ENTERED",
               "isAssumed": false
             },
             {
-              "reasonId": "rea_gen_separates_asymmetric-draped-wrap-blouse-ecru_backless-leather-mules-black_houndstooth-raglan-coat-grey_1_1791972638884",
+              "reasonId": "rea_gen_separates_asymmetric-draped-wrap-blouse-ecru_block-heel-calfskin-boots-black_bonded-mac-coat-black_1_1797786145330",
               "text": "Strong contrast between light and deep neutral values establishes crisp visual separation.",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
@@ -774,16 +774,16 @@
               ],
               "knowledgeEntryIds": [
                 "gar_draped_wrap_blouse_ecru",
-                "gar_feminine_silk_habotai_tiered_skirt_black",
-                "gar_houndstooth_raglan_coat",
-                "gar_leather_mules_black"
+                "gar_wool_crepe_a_line_maxi_skirt_black",
+                "gar_mac_coat_waterproof_black",
+                "gar_feminine_heeled_ankle_boots_black"
               ],
               "factor": "general",
               "authority": "USER_ENTERED",
               "isAssumed": false
             },
             {
-              "reasonId": "rea_gen_separates_asymmetric-draped-wrap-blouse-ecru_backless-leather-mules-black_houndstooth-raglan-coat-grey_2_1791972638884",
+              "reasonId": "rea_gen_separates_asymmetric-draped-wrap-blouse-ecru_block-heel-calfskin-boots-black_bonded-mac-coat-black_2_1797786145330",
               "text": "Aligned to Job Interview formality.",
               "signalIds": [
                 "context.occasion",
@@ -791,9 +791,9 @@
               ],
               "knowledgeEntryIds": [
                 "gar_draped_wrap_blouse_ecru",
-                "gar_feminine_silk_habotai_tiered_skirt_black",
-                "gar_houndstooth_raglan_coat",
-                "gar_leather_mules_black",
+                "gar_wool_crepe_a_line_maxi_skirt_black",
+                "gar_mac_coat_waterproof_black",
+                "gar_feminine_heeled_ankle_boots_black",
                 "occ_interview"
               ],
               "factor": "occasion_fit",

@@ -81,7 +81,7 @@
         },
         "evidenceSignals": {
           "hairTexture": {
-            "value": "straight",
+            "value": "wavy",
             "authority": "USER_ENTERED",
             "confidence": 1,
             "source": "manual_input",
@@ -118,7 +118,7 @@
       "styleExpression": "no-preference",
       "evidenceSignals": {
         "hairTexture": {
-          "value": "straight",
+          "value": "wavy",
           "authority": "USER_ENTERED",
           "confidence": 1,
           "source": "manual_input",
@@ -293,7 +293,7 @@
           ],
           "traceableReasons": [
             {
-              "reasonId": "rea_outfit_feminine_cowl_trousers_separates_01_0_1791972638932",
+              "reasonId": "rea_outfit_feminine_cowl_trousers_separates_01_0_1797786145388",
               "text": "Directly mirrors your personal style axis coordinates.",
               "signalIds": [
                 "user.styleProfile.styleVector",
@@ -310,7 +310,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_outfit_feminine_cowl_trousers_separates_01_1_1791972638932",
+              "reasonId": "rea_outfit_feminine_cowl_trousers_separates_01_1_1797786145388",
               "text": "Structured upper anchor balanced with fluid wide-leg lower volume",
               "signalIds": [
                 "user.styleProfile.preferences.fitProportions",
@@ -326,7 +326,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_outfit_feminine_cowl_trousers_separates_01_2_1791972638932",
+              "reasonId": "rea_outfit_feminine_cowl_trousers_separates_01_2_1797786145388",
               "text": "Tonal neutral palette ensures high versatility and effortless visual cohesion.",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
@@ -494,7 +494,7 @@
           ],
           "traceableReasons": [
             {
-              "reasonId": "rea_outfit_korean_minimal_01_0_1791972638932",
+              "reasonId": "rea_outfit_korean_minimal_01_0_1797786145387",
               "text": "Cropped upper proportion offset by expansive lower volume",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
@@ -511,7 +511,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_outfit_korean_minimal_01_1_1791972638932",
+              "reasonId": "rea_outfit_korean_minimal_01_1_1797786145387",
               "text": "Strong contrast between light and deep neutral values establishes crisp visual separation.",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
@@ -528,7 +528,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_outfit_korean_minimal_01_2_1791972638932",
+              "reasonId": "rea_outfit_korean_minimal_01_2_1797786145387",
               "text": "Aligned to Evening Date formality.",
               "signalIds": [
                 "context.occasion",
@@ -653,13 +653,13 @@
             },
             {
               "category": "accessory",
-              "subcategory": "bag",
-              "name": "Architectural Box-Calf Minimal Tote Bag (Black)",
-              "material": "Smooth Italian calfskin with microfiber lining",
-              "color": "black",
+              "subcategory": "belt",
+              "name": "1.25\" Vegetable-Tanned Bridle Leather Belt",
+              "material": "English bridle leather, solid brass buckle",
+              "color": "cognac-brown",
               "fit": "regular",
-              "modestyRating": "unrestricted",
-              "genderCoding": "androgynous",
+              "modestyRating": "standard",
+              "genderCoding": "unspecified",
               "layerPosition": 0
             }
           ],
@@ -709,7 +709,7 @@
           ],
           "traceableReasons": [
             {
-              "reasonId": "rea_outfit_feminine_workplace_peplum_separates_01_0_1791972638932",
+              "reasonId": "rea_outfit_feminine_workplace_peplum_separates_01_0_1797786145388",
               "text": "Structured upper anchor balanced with fluid wide-leg lower volume",
               "signalIds": [
                 "user.styleProfile.preferences.fitProportions",
@@ -725,7 +725,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_outfit_feminine_workplace_peplum_separates_01_1_1791972638932",
+              "reasonId": "rea_outfit_feminine_workplace_peplum_separates_01_1_1797786145388",
               "text": "Strong contrast between light and deep neutral values establishes crisp visual separation.",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
@@ -741,7 +741,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_outfit_feminine_workplace_peplum_separates_01_2_1791972638932",
+              "reasonId": "rea_outfit_feminine_workplace_peplum_separates_01_2_1797786145388",
               "text": "Aligned to Evening Date formality.",
               "signalIds": [
                 "context.occasion",

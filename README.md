@@ -29,9 +29,9 @@ Input: an evening wedding guest in hot weather, with modesty set to cover arms a
 | --- | --- | --- | --- |
 | Best match | 0.92 | Silk-cotton band-collar shirt (ivory), fluid crepe drawstring trousers, woven nappa loafers, pearl drop earrings, calfskin belt | Textured French crop · 3-day stubble |
 | Safe | 0.92 | Same shirt and trousers, unstructured linen blazer (sand), woven nappa loafers, pearl drop earrings | Same |
-| Stretch | 0.88 | Same base, linen blazer, padded leather slide mules, acetate sunglasses, two leather totes | Same |
+| Stretch | 0.88 | Same base, linen blazer, padded leather slide mules, acetate sunglasses, a structured leather tote, a bridle leather belt | Same |
 
-Each look also returns reasons, cautions and a confidence state. In this example all three tiers share the same three reasons, and Stretch includes two tote bags. Both are known rough edges in tier-specific explanations and accessory selection.
+Each look also returns reasons, cautions and a confidence state. In this example all three tiers share the same three reasons (each tier does get its own rationale line). Tier-specific reasons are a known rough edge.
 
 ## Architectural Principles
 

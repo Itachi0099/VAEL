@@ -152,7 +152,7 @@
     "looksCount": 3,
     "contextApplied": "Wedding Guest",
     "vetoedCandidateCount": 20,
-    "evaluatedCandidateCount": 1805,
+    "evaluatedCandidateCount": 1981,
     "looks": [
       {
         "tier": "BEST_MATCH",
@@ -162,39 +162,28 @@
           "explanation": "Supported by verified user formality, confirmed climate, explicit style vector, and grooming inputs.",
           "toIncreaseConfidence": "Add specific footwear preferences to further personalize lower-leg grounding."
         },
-        "overallHarmonyScore": 0.92,
+        "overallHarmonyScore": 0.91,
         "reasons": [
           "Directly mirrors your personal style axis coordinates.",
-          "Longline architectural outerwear framing a streamlined linear base",
+          "Monolithic vertical cadence: longline outer architectural frame over full-length dress",
           "Strong contrast between light and deep neutral values establishes crisp visual separation."
         ],
         "cautions": [],
         "outfit": {
-          "id": "gen_separates_band-collar-shirt-ivory_backless-leather-mules-black_houndstooth-raglan-coat-grey",
-          "title": "Silk-Cotton Band Collar Shirt (Ivory) & Square-Toe Backless Leather Mules",
+          "id": "gen_onepiece_structured-twill-jumpsuit-black_fluid-commando-monk-strap-black_houndstooth-raglan-coat-grey",
+          "title": "Minimal Structured Twill Jumpsuit & Single-Strap Minimalist Monk Shoes on Commando Sole (Black)",
           "primaryStyleSlug": "minimal",
           "formality": 4,
-          "score": 0.92,
+          "score": 0.91,
           "items": [
             {
-              "category": "top",
-              "subcategory": "button-down",
-              "name": "Silk-Cotton Band Collar Shirt (Ivory)",
-              "material": "silk-cotton poplin blend",
-              "color": "ivory",
-              "fit": "relaxed",
-              "modestyRating": "standard",
-              "genderCoding": "androgynous",
-              "layerPosition": 0
-            },
-            {
-              "category": "bottom",
-              "subcategory": "trousers",
-              "name": "Clean Ankle-Cropped Trousers (Black)",
-              "material": "stretch wool-twill",
+              "category": "one-piece",
+              "subcategory": "jumpsuit",
+              "name": "Minimal Structured Twill Jumpsuit",
+              "material": "compact organic cotton twill",
               "color": "black",
-              "fit": "regular",
-              "modestyRating": "standard",
+              "fit": "relaxed",
+              "modestyRating": "covered-both",
               "genderCoding": "androgynous",
               "layerPosition": 0
             },
@@ -211,9 +200,9 @@
             },
             {
               "category": "footwear",
-              "subcategory": "mules",
-              "name": "Square-Toe Backless Leather Mules",
-              "material": "smooth calf leather, stacked heel",
+              "subcategory": "monk-straps",
+              "name": "Single-Strap Minimalist Monk Shoes on Commando Sole (Black)",
+              "material": "Box-calf leather with tonal matte hardware and Vibram sole",
               "color": "black",
               "fit": "regular",
               "modestyRating": "standard",
@@ -253,8 +242,8 @@
             {
               "category": "silhouette_balance",
               "weight": 3,
-              "score": 1,
-              "reason": "Longline architectural outerwear framing a streamlined linear base"
+              "score": 0.95,
+              "reason": "Monolithic vertical cadence: longline outer architectural frame over full-length dress"
             },
             {
               "category": "color_harmony",
@@ -289,17 +278,16 @@
           ],
           "traceableReasons": [
             {
-              "reasonId": "rea_gen_separates_band-collar-shirt-ivory_backless-leather-mules-black_houndstooth-raglan-coat-grey_0_1791972639203",
+              "reasonId": "rea_gen_onepiece_structured-twill-jumpsuit-black_fluid-commando-monk-strap-black_houndstooth-raglan-coat-grey_0_1797786145677",
               "text": "Directly mirrors your personal style axis coordinates.",
               "signalIds": [
                 "user.styleProfile.styleVector",
                 "user.styleProfile.preferences.preferredStyleSlugs"
               ],
               "knowledgeEntryIds": [
-                "gar_silk_band_collar_ivory",
-                "gar_cropped_trousers_black",
+                "gar_jumpsuit_utilitarian_black",
                 "gar_houndstooth_raglan_coat",
-                "gar_leather_mules_black",
+                "gar_fluid_lug_sole_monk_strap_shoes_black",
                 "style_minimal"
               ],
               "factor": "style_affinity",
@@ -307,34 +295,32 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_gen_separates_band-collar-shirt-ivory_backless-leather-mules-black_houndstooth-raglan-coat-grey_1_1791972639203",
-              "text": "Longline architectural outerwear framing a streamlined linear base",
+              "reasonId": "rea_gen_onepiece_structured-twill-jumpsuit-black_fluid-commando-monk-strap-black_houndstooth-raglan-coat-grey_1_1797786145677",
+              "text": "Monolithic vertical cadence: longline outer architectural frame over full-length dress",
               "signalIds": [
-                "user.styleProfile.preferences.preferredStyleSlugs",
-                "context.occasion"
+                "user.styleProfile.preferences.fitProportions",
+                "user.styleProfile.preferences.preferredFits"
               ],
               "knowledgeEntryIds": [
-                "gar_silk_band_collar_ivory",
-                "gar_cropped_trousers_black",
+                "gar_jumpsuit_utilitarian_black",
                 "gar_houndstooth_raglan_coat",
-                "gar_leather_mules_black"
+                "gar_fluid_lug_sole_monk_strap_shoes_black"
               ],
-              "factor": "general",
+              "factor": "silhouette_balance",
               "authority": "USER_ENTERED",
               "isAssumed": false
             },
             {
-              "reasonId": "rea_gen_separates_band-collar-shirt-ivory_backless-leather-mules-black_houndstooth-raglan-coat-grey_2_1791972639203",
+              "reasonId": "rea_gen_onepiece_structured-twill-jumpsuit-black_fluid-commando-monk-strap-black_houndstooth-raglan-coat-grey_2_1797786145677",
               "text": "Strong contrast between light and deep neutral values establishes crisp visual separation.",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
                 "context.occasion"
               ],
               "knowledgeEntryIds": [
-                "gar_silk_band_collar_ivory",
-                "gar_cropped_trousers_black",
+                "gar_jumpsuit_utilitarian_black",
                 "gar_houndstooth_raglan_coat",
-                "gar_leather_mules_black"
+                "gar_fluid_lug_sole_monk_strap_shoes_black"
               ],
               "factor": "general",
               "authority": "USER_ENTERED",
@@ -342,8 +328,7 @@
             }
           ],
           "stylingAdvice": [
-            "Creates a continuous vertical frame; leave outer layer unbuttoned during motion.",
-            "Aligns with your preferred fit geometry."
+            "Leaves outer front unfastened to maintain visual vertical movement."
           ]
         },
         "hairStyle": {
@@ -375,39 +360,28 @@
           "explanation": "Supported by verified user formality, confirmed climate, explicit style vector, and grooming inputs.",
           "toIncreaseConfidence": "Add specific footwear preferences to further personalize lower-leg grounding."
         },
-        "overallHarmonyScore": 0.92,
+        "overallHarmonyScore": 0.91,
         "reasons": [
           "Directly mirrors your personal style axis coordinates.",
-          "Longline architectural outerwear framing a streamlined linear base",
+          "Monolithic vertical cadence: longline outer architectural frame over full-length dress",
           "Strong contrast between light and deep neutral values establishes crisp visual separation."
         ],
         "cautions": [],
         "outfit": {
-          "id": "gen_separates_band-collar-shirt-ivory_fluid-commando-monk-strap-black_houndstooth-raglan-coat-grey",
-          "title": "Silk-Cotton Band Collar Shirt (Ivory) & Single-Strap Minimalist Monk Shoes on Commando Sole (Black)",
+          "id": "gen_onepiece_structured-twill-jumpsuit-black_fluid-weatherproof-chelsea-boots-black_houndstooth-raglan-coat-grey",
+          "title": "Minimal Structured Twill Jumpsuit & Weatherproof Sculpted Fluid Chelsea Boots (Pitch Black)",
           "primaryStyleSlug": "minimal",
           "formality": 4,
-          "score": 0.92,
+          "score": 0.91,
           "items": [
             {
-              "category": "top",
-              "subcategory": "button-down",
-              "name": "Silk-Cotton Band Collar Shirt (Ivory)",
-              "material": "silk-cotton poplin blend",
-              "color": "ivory",
-              "fit": "relaxed",
-              "modestyRating": "standard",
-              "genderCoding": "androgynous",
-              "layerPosition": 0
-            },
-            {
-              "category": "bottom",
-              "subcategory": "trousers",
-              "name": "Clean Ankle-Cropped Trousers (Black)",
-              "material": "stretch wool-twill",
+              "category": "one-piece",
+              "subcategory": "jumpsuit",
+              "name": "Minimal Structured Twill Jumpsuit",
+              "material": "compact organic cotton twill",
               "color": "black",
-              "fit": "regular",
-              "modestyRating": "standard",
+              "fit": "relaxed",
+              "modestyRating": "covered-both",
               "genderCoding": "androgynous",
               "layerPosition": 0
             },
@@ -424,12 +398,12 @@
             },
             {
               "category": "footwear",
-              "subcategory": "monk-straps",
-              "name": "Single-Strap Minimalist Monk Shoes on Commando Sole (Black)",
-              "material": "Box-calf leather with tonal matte hardware and Vibram sole",
+              "subcategory": "boots",
+              "name": "Weatherproof Sculpted Fluid Chelsea Boots (Pitch Black)",
+              "material": "Weatherproof hydrophobized calfskin leather",
               "color": "black",
               "fit": "regular",
-              "modestyRating": "standard",
+              "modestyRating": "high-coverage",
               "genderCoding": "androgynous",
               "layerPosition": 0
             },
@@ -455,8 +429,8 @@
             {
               "category": "silhouette_balance",
               "weight": 3,
-              "score": 1,
-              "reason": "Longline architectural outerwear framing a streamlined linear base"
+              "score": 0.95,
+              "reason": "Monolithic vertical cadence: longline outer architectural frame over full-length dress"
             },
             {
               "category": "color_harmony",
@@ -491,17 +465,16 @@
           ],
           "traceableReasons": [
             {
-              "reasonId": "rea_gen_separates_band-collar-shirt-ivory_fluid-commando-monk-strap-black_houndstooth-raglan-coat-grey_0_1791972639203",
+              "reasonId": "rea_gen_onepiece_structured-twill-jumpsuit-black_fluid-weatherproof-chelsea-boots-black_houndstooth-raglan-coat-grey_0_1797786145677",
               "text": "Directly mirrors your personal style axis coordinates.",
               "signalIds": [
                 "user.styleProfile.styleVector",
                 "user.styleProfile.preferences.preferredStyleSlugs"
               ],
               "knowledgeEntryIds": [
-                "gar_silk_band_collar_ivory",
-                "gar_cropped_trousers_black",
+                "gar_jumpsuit_utilitarian_black",
                 "gar_houndstooth_raglan_coat",
-                "gar_fluid_lug_sole_monk_strap_shoes_black",
+                "gar_fluid_all_weather_chelsea_boots_black",
                 "style_minimal"
               ],
               "factor": "style_affinity",
@@ -509,34 +482,32 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_gen_separates_band-collar-shirt-ivory_fluid-commando-monk-strap-black_houndstooth-raglan-coat-grey_1_1791972639203",
-              "text": "Longline architectural outerwear framing a streamlined linear base",
+              "reasonId": "rea_gen_onepiece_structured-twill-jumpsuit-black_fluid-weatherproof-chelsea-boots-black_houndstooth-raglan-coat-grey_1_1797786145677",
+              "text": "Monolithic vertical cadence: longline outer architectural frame over full-length dress",
               "signalIds": [
-                "user.styleProfile.preferences.preferredStyleSlugs",
-                "context.occasion"
+                "user.styleProfile.preferences.fitProportions",
+                "user.styleProfile.preferences.preferredFits"
               ],
               "knowledgeEntryIds": [
-                "gar_silk_band_collar_ivory",
-                "gar_cropped_trousers_black",
+                "gar_jumpsuit_utilitarian_black",
                 "gar_houndstooth_raglan_coat",
-                "gar_fluid_lug_sole_monk_strap_shoes_black"
+                "gar_fluid_all_weather_chelsea_boots_black"
               ],
-              "factor": "general",
+              "factor": "silhouette_balance",
               "authority": "USER_ENTERED",
               "isAssumed": false
             },
             {
-              "reasonId": "rea_gen_separates_band-collar-shirt-ivory_fluid-commando-monk-strap-black_houndstooth-raglan-coat-grey_2_1791972639203",
+              "reasonId": "rea_gen_onepiece_structured-twill-jumpsuit-black_fluid-weatherproof-chelsea-boots-black_houndstooth-raglan-coat-grey_2_1797786145677",
               "text": "Strong contrast between light and deep neutral values establishes crisp visual separation.",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
                 "context.occasion"
               ],
               "knowledgeEntryIds": [
-                "gar_silk_band_collar_ivory",
-                "gar_cropped_trousers_black",
+                "gar_jumpsuit_utilitarian_black",
                 "gar_houndstooth_raglan_coat",
-                "gar_fluid_lug_sole_monk_strap_shoes_black"
+                "gar_fluid_all_weather_chelsea_boots_black"
               ],
               "factor": "general",
               "authority": "USER_ENTERED",
@@ -544,8 +515,7 @@
             }
           ],
           "stylingAdvice": [
-            "Creates a continuous vertical frame; leave outer layer unbuttoned during motion.",
-            "Aligns with your preferred fit geometry."
+            "Leaves outer front unfastened to maintain visual vertical movement."
           ]
         },
         "hairStyle": {
@@ -659,13 +629,13 @@
             },
             {
               "category": "accessory",
-              "subcategory": "bag",
-              "name": "Architectural Box-Calf Minimal Tote Bag (Black)",
-              "material": "Smooth Italian calfskin with microfiber lining",
-              "color": "black",
+              "subcategory": "belt",
+              "name": "1.25\" Vegetable-Tanned Bridle Leather Belt",
+              "material": "English bridle leather, solid brass buckle",
+              "color": "cognac-brown",
               "fit": "regular",
-              "modestyRating": "unrestricted",
-              "genderCoding": "androgynous",
+              "modestyRating": "standard",
+              "genderCoding": "unspecified",
               "layerPosition": 0
             }
           ],
@@ -721,7 +691,7 @@
           ],
           "traceableReasons": [
             {
-              "reasonId": "rea_outfit_korean_minimal_01_0_1791972639202",
+              "reasonId": "rea_outfit_korean_minimal_01_0_1797786145668",
               "text": "Cropped upper proportion offset by expansive lower volume",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
@@ -738,7 +708,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_outfit_korean_minimal_01_1_1791972639202",
+              "reasonId": "rea_outfit_korean_minimal_01_1_1797786145668",
               "text": "Strong contrast between light and deep neutral values establishes crisp visual separation.",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
@@ -755,7 +725,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_outfit_korean_minimal_01_2_1791972639202",
+              "reasonId": "rea_outfit_korean_minimal_01_2_1797786145668",
               "text": "Echoes your undertone through face-adjacent tonal harmony.",
               "signalIds": [
                 "user.styleProfile.preferences.userConfirmedUndertone",

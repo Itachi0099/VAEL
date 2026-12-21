@@ -273,7 +273,7 @@
           ],
           "traceableReasons": [
             {
-              "reasonId": "rea_gen_separates_band-collar-shirt-ivory_double-monk-strap-brown_bonded-mac-coat-black_0_1791972639142",
+              "reasonId": "rea_gen_separates_band-collar-shirt-ivory_double-monk-strap-brown_bonded-mac-coat-black_0_1797786145612",
               "text": "Directly mirrors your personal style axis coordinates.",
               "signalIds": [
                 "user.styleProfile.styleVector",
@@ -291,7 +291,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_gen_separates_band-collar-shirt-ivory_double-monk-strap-brown_bonded-mac-coat-black_1_1791972639142",
+              "reasonId": "rea_gen_separates_band-collar-shirt-ivory_double-monk-strap-brown_bonded-mac-coat-black_1_1797786145612",
               "text": "Longline architectural outerwear framing a streamlined linear base",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
@@ -308,7 +308,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_gen_separates_band-collar-shirt-ivory_double-monk-strap-brown_bonded-mac-coat-black_2_1791972639142",
+              "reasonId": "rea_gen_separates_band-collar-shirt-ivory_double-monk-strap-brown_bonded-mac-coat-black_2_1797786145612",
               "text": "Tonal neutral palette ensures high versatility and effortless visual cohesion.",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
@@ -461,7 +461,7 @@
           ],
           "traceableReasons": [
             {
-              "reasonId": "rea_gen_separates_band-collar-shirt-ivory_double-monk-strap-brown_cashmere-car-coat-navy_0_1791972639142",
+              "reasonId": "rea_gen_separates_band-collar-shirt-ivory_double-monk-strap-brown_cashmere-car-coat-navy_0_1797786145612",
               "text": "Directly mirrors your personal style axis coordinates.",
               "signalIds": [
                 "user.styleProfile.styleVector",
@@ -479,7 +479,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_gen_separates_band-collar-shirt-ivory_double-monk-strap-brown_cashmere-car-coat-navy_1_1791972639142",
+              "reasonId": "rea_gen_separates_band-collar-shirt-ivory_double-monk-strap-brown_cashmere-car-coat-navy_1_1797786145612",
               "text": "Longline architectural outerwear framing a streamlined linear base",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
@@ -496,7 +496,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_gen_separates_band-collar-shirt-ivory_double-monk-strap-brown_cashmere-car-coat-navy_2_1791972639142",
+              "reasonId": "rea_gen_separates_band-collar-shirt-ivory_double-monk-strap-brown_cashmere-car-coat-navy_2_1797786145612",
               "text": "Tonal neutral palette ensures high versatility and effortless visual cohesion.",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
@@ -671,7 +671,7 @@
           ],
           "traceableReasons": [
             {
-              "reasonId": "rea_gen_separates_asymmetric-draped-wrap-blouse-ecru_double-monk-strap-brown_bonded-mac-coat-black_0_1791972639164",
+              "reasonId": "rea_gen_separates_asymmetric-draped-wrap-blouse-ecru_double-monk-strap-brown_bonded-mac-coat-black_0_1797786145635",
               "text": "Longline architectural outerwear framing a streamlined linear base",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
@@ -688,7 +688,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_gen_separates_asymmetric-draped-wrap-blouse-ecru_double-monk-strap-brown_bonded-mac-coat-black_1_1791972639164",
+              "reasonId": "rea_gen_separates_asymmetric-draped-wrap-blouse-ecru_double-monk-strap-brown_bonded-mac-coat-black_1_1797786145635",
               "text": "Strong contrast between light and deep neutral values establishes crisp visual separation.",
               "signalIds": [
                 "user.styleProfile.preferences.preferredStyleSlugs",
@@ -705,7 +705,7 @@
               "isAssumed": false
             },
             {
-              "reasonId": "rea_gen_separates_asymmetric-draped-wrap-blouse-ecru_double-monk-strap-brown_bonded-mac-coat-black_2_1791972639164",
+              "reasonId": "rea_gen_separates_asymmetric-draped-wrap-blouse-ecru_double-monk-strap-brown_bonded-mac-coat-black_2_1797786145635",
               "text": "Aligned to Fine Dining / Dinner Party formality.",
               "signalIds": [
                 "context.occasion",
