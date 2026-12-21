@@ -1,8 +1,15 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useId, useState } from 'react';
+import { ShareLookButton } from './ShareLookButton';
+import type { ShareContext } from '@/lib/share-token';
 import { CompleteLook, ConfidenceState, RecommendationTier } from '@/core/domain';
-import { ShieldCheck, Sparkles, Compass, AlertCircle, ChevronDown, ChevronUp, Check, Info } from 'lucide-react';
+import { ShieldCheck, Sparkles, Compass, AlertCircle, ChevronDown, ChevronUp, Check, Info, Heart, ThumbsDown } from 'lucide-react';
+import {
+  LOOK_FEEDBACK_REASONS,
+  type LookFeedbackAction,
+  type LookFeedbackReason,
+} from '@/core/intelligence/feedback-reducer';
 
 const FACTOR_LABEL_MAP: Record<string, string> = {
   style_affinity: 'Style match',
@@ -16,14 +23,111 @@ const FACTOR_LABEL_MAP: Record<string, string> = {
   preference_reinforcement: 'Budget tier fit',
   visual_feature: 'Visual harmony',
   maintenance_match: 'Maintenance fit',
+  learned_feedback: 'Learned taste',
 };
 
 interface LookCardProps {
   look: CompleteLook;
   isExpanded?: boolean;
+  /** Optional taste-learning hook. When provided, a compact feedback bar is rendered. */
+  onFeedback?: (lookId: string, action: LookFeedbackAction, reason?: LookFeedbackReason) => void;
+  /** When provided, a share-link button is rendered (no profile data is included in the link). */
+  shareContext?: ShareContext;
 }
 
-export function LookCard({ look, isExpanded = false }: LookCardProps) {
+const FEEDBACK_BTN_BASE =
+  'inline-flex items-center gap-1.5 px-2.5 py-1.5 border text-[10px] uppercase tracking-wider font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-neutral-100';
+const FEEDBACK_BTN_IDLE =
+  'bg-white dark:bg-transparent text-neutral-700 dark:text-neutral-200 border-neutral-300 dark:border-neutral-600 hover:bg-neutral-100 dark:hover:bg-neutral-800';
+const FEEDBACK_BTN_ON =
+  'bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900 border-neutral-900 dark:border-neutral-100';
+const CHIP_BASE =
+  'px-2 py-1 border text-[10px] font-sans transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-neutral-100';
+
+function LookFeedbackBar({
+  lookId,
+  onFeedback,
+}: {
+  lookId: string;
+  onFeedback: NonNullable<LookCardProps['onFeedback']>;
+}) {
+  const [recorded, setRecorded] = useState<{ action: LookFeedbackAction; reason?: LookFeedbackReason } | null>(null);
+  const [reasonsOpen, setReasonsOpen] = useState(false);
+  const reasonsId = useId();
+
+  const record = (action: LookFeedbackAction, reason?: LookFeedbackReason) => {
+    if (recorded) return; // one reaction per rendered look; regenerated looks get a fresh bar
+    setRecorded({ action, reason });
+    setReasonsOpen(false);
+    onFeedback(lookId, action, reason);
+  };
+
+  return (
+    <div
+      role="group"
+      aria-label="Feedback on this look"
+      data-testid="look-feedback-bar"
+      className="border-t border-neutral-200 dark:border-neutral-800 px-3 py-2.5 space-y-2"
+    >
+      <div className="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          aria-pressed={recorded?.action === 'love'}
+          disabled={!!recorded && recorded.action !== 'love'}
+          onClick={() => record('love')}
+          className={`${FEEDBACK_BTN_BASE} ${recorded?.action === 'love' ? FEEDBACK_BTN_ON : FEEDBACK_BTN_IDLE} disabled:opacity-60 disabled:cursor-not-allowed`}
+        >
+          <Heart aria-hidden="true" className="w-3 h-3" fill={recorded?.action === 'love' ? 'currentColor' : 'none'} />
+          <span>More like this</span>
+        </button>
+        <button
+          type="button"
+          aria-pressed={recorded?.action === 'pass'}
+          aria-expanded={recorded ? undefined : reasonsOpen}
+          aria-controls={reasonsOpen ? reasonsId : undefined}
+          disabled={!!recorded && recorded.action !== 'pass'}
+          onClick={() => {
+            if (!recorded) setReasonsOpen((o) => !o);
+          }}
+          className={`${FEEDBACK_BTN_BASE} ${recorded?.action === 'pass' || reasonsOpen ? FEEDBACK_BTN_ON : FEEDBACK_BTN_IDLE} disabled:opacity-60 disabled:cursor-not-allowed`}
+        >
+          <ThumbsDown aria-hidden="true" className="w-3 h-3" />
+          <span>Not for me</span>
+        </button>
+        {recorded && (
+          <span role="status" className="text-[10px] font-sans text-neutral-600 dark:text-neutral-400">
+            Thanks — VAEL is adjusting.
+          </span>
+        )}
+      </div>
+
+      {reasonsOpen && !recorded && (
+        <div id={reasonsId} role="group" aria-label="Why not? (optional)" className="flex flex-wrap items-center gap-1.5">
+          <span className="text-[10px] font-sans text-neutral-600 dark:text-neutral-400 mr-0.5">Why? (optional)</span>
+          {LOOK_FEEDBACK_REASONS.map((r) => (
+            <button
+              key={r.id}
+              type="button"
+              onClick={() => record('pass', r.id)}
+              className={`${CHIP_BASE} bg-neutral-50 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 border-neutral-300 dark:border-neutral-600 hover:bg-neutral-200 dark:hover:bg-neutral-700`}
+            >
+              {r.label}
+            </button>
+          ))}
+          <button
+            type="button"
+            onClick={() => record('pass')}
+            className={`${CHIP_BASE} border-transparent underline underline-offset-2 text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100`}
+          >
+            Skip
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function LookCard({ look, isExpanded = false, onFeedback, shareContext }: LookCardProps) {
   const [detailsOpen, setDetailsOpen] = useState(isExpanded);
   const { tier, tierRationale, outfit, hairStyle, groomingStyle, confidence, reasons, cautions } = look;
 
@@ -253,6 +357,14 @@ export function LookCard({ look, isExpanded = false }: LookCardProps) {
           </div>
         )}
       </div>
+
+      {/* Taste feedback (optional) */}
+      {onFeedback && <LookFeedbackBar lookId={look.id} onFeedback={onFeedback} />}
+      {shareContext && (
+        <div className="border-t border-neutral-200 dark:border-neutral-800 px-3 py-2.5" data-testid="look-share">
+          <ShareLookButton look={look} context={shareContext} />
+        </div>
+      )}
 
       {/* Accordion Toggle for Technical Factors */}
       <div className="border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-800/40 p-3">

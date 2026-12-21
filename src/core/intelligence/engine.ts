@@ -22,6 +22,7 @@ import { HairCompatibilityEvaluator } from './hair-compatibility';
 import { GroomingCompatibilityEvaluator } from './grooming-compatibility';
 import { computeWeightedScore } from './scoring';
 import { CompositionGenerator } from './composition-generator';
+import { evaluateLearnedFeedback } from './learned-feedback';
 
 export interface LookEngineQuery {
   user: User;
@@ -707,6 +708,26 @@ export class VaelStylingEngine {
       }
     }
 
+    // 16. LEARNED_FEEDBACK soft adjustment (bounded; inactive when no feedback has been given)
+    const learned = evaluateLearnedFeedback(
+      outfit,
+      user.styleProfile.feedbackProfile,
+      preferences,
+      context?.targetFormality || context?.occasion?.defaultFormality
+    );
+    if (learned.active) {
+      totalScore = Math.max(0, Math.min(1.0, Math.round((totalScore + learned.scoreDelta) * 1000) / 1000));
+      factors.push({
+        category: 'learned_feedback',
+        weight: 0, // display-only: applied as a bounded post-score delta above
+        score: Math.max(0, Math.min(1, 0.5 + learned.scoreDelta * 4)),
+        reason: 'Adjusted by your “More like this” / “Not for me” reactions.',
+      });
+      if (learned.reasons.length > 0) {
+        reasons.unshift(...learned.reasons.slice(0, 1));
+      }
+    }
+
     // Build traceable reasons connecting directly to real signals and knowledge IDs
     const traceableReasons: TraceableReason[] = [];
     const uniqueReasons = Array.from(new Set(reasons)).slice(0, 3);
@@ -717,7 +738,11 @@ export class VaelStylingEngine {
       const signalIds: string[] = [];
       const knowledgeEntryIds: string[] = outfit.items.map((it) => it.garment.id);
 
-      if (reasonText.includes('style axis') || reasonText.includes('coordinates')) {
+      const isLearnedReason = learned.reasons.includes(reasonText);
+      if (isLearnedReason) {
+        factorName = 'learned_feedback';
+        signalIds.push('user.styleProfile.feedbackProfile');
+      } else if (reasonText.includes('style axis') || reasonText.includes('coordinates')) {
         factorName = 'style_affinity';
         signalIds.push('user.styleProfile.styleVector', 'user.styleProfile.preferences.preferredStyleSlugs');
         if (styleFamily) knowledgeEntryIds.push(styleFamily.id);
@@ -751,7 +776,7 @@ export class VaelStylingEngine {
         signalIds,
         knowledgeEntryIds,
         factor: factorName,
-        authority: isAssumed ? 'DEFAULT' : 'USER_ENTERED',
+        authority: isLearnedReason ? 'LEARNED_FEEDBACK' : isAssumed ? 'DEFAULT' : 'USER_ENTERED',
         isAssumed,
       });
     }

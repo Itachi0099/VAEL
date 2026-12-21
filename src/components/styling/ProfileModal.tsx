@@ -1,7 +1,10 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { X, Check, ChevronDown, ChevronUp } from 'lucide-react';
+import { X, Check, ChevronDown, ChevronUp, ScanFace } from 'lucide-react';
+import { PhotoAnalyzer } from './PhotoAnalyzer';
+import type { VisionProfilePatch } from '@/core/vision/vision-profile-patch';
+import { visionPatchToFormPrefill } from './vision-to-form';
 import {
   FaceShape,
   HairTexture,
@@ -99,6 +102,8 @@ export function ProfileModal({
     budget: false,
     dislikes: false,
   });
+  const [isPhotoOpen, setIsPhotoOpen] = useState(false);
+  const [photoNotice, setPhotoNotice] = useState<string | null>(null);
 
   const toggleSection = (section: string) => {
     setExpandedSections((prev) => ({ ...prev, [section]: !prev[section] }));
@@ -106,6 +111,8 @@ export function ProfileModal({
 
   useEffect(() => {
     if (isOpen) {
+      setIsPhotoOpen(false);
+      setPhotoNotice(null);
       setFormData({
         ...DEFAULT_PROFILE_FORM,
         ...initialData,
@@ -127,6 +134,17 @@ export function ProfileModal({
     e.preventDefault();
     onSave(formData);
     onClose();
+  };
+
+  const handlePhotoApply = (patch: VisionProfilePatch) => {
+    const { data, filled } = visionPatchToFormPrefill(patch);
+    setFormData((prev) => ({ ...prev, ...data }));
+    setIsPhotoOpen(false);
+    setPhotoNotice(
+      filled.length > 0
+        ? `Pre-filled from your photo: ${filled.join(', ')}. Review below, then save.`
+        : 'The photo wasn’t clear enough to pre-fill anything. You can fill the form in directly.',
+    );
   };
 
   const update = <K extends keyof ProfileFormData>(key: K, val: ProfileFormData[K]) => {
@@ -155,6 +173,37 @@ export function ProfileModal({
           </button>
 
         </div>
+
+        <section className="mb-6 border border-neutral-200 dark:border-neutral-700 p-4" data-testid="photo-prefill">
+          <button
+            type="button"
+            onClick={() => setIsPhotoOpen((v) => !v)}
+            aria-expanded={isPhotoOpen}
+            aria-controls="photo-prefill-panel"
+            className="w-full flex items-center justify-between text-left text-[11px] font-semibold tracking-wider uppercase text-neutral-800 dark:text-neutral-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:focus-visible:outline-neutral-100"
+          >
+            <span className="flex items-center gap-2">
+              <ScanFace className="w-4 h-4" aria-hidden="true" />
+              Start from a photo (optional)
+            </span>
+            {isPhotoOpen ? <ChevronUp className="w-4 h-4" aria-hidden="true" /> : <ChevronDown className="w-4 h-4" aria-hidden="true" />}
+          </button>
+          {!isPhotoOpen && (
+            <p className="mt-1 text-xs font-sans text-neutral-600 dark:text-neutral-400">
+              We’ll suggest hair, face and proportion fields. Nothing is saved until you review and save.
+            </p>
+          )}
+          {isPhotoOpen && (
+            <div id="photo-prefill-panel" className="mt-4">
+              <PhotoAnalyzer onApply={handlePhotoApply} onCancel={() => setIsPhotoOpen(false)} />
+            </div>
+          )}
+          {photoNotice && (
+            <p role="status" className="mt-3 text-xs font-sans text-neutral-700 dark:text-neutral-300">
+              {photoNotice}
+            </p>
+          )}
+        </section>
 
         <form onSubmit={handleSubmit} className="space-y-6 text-xs">
           {/* Identity & Handle Section */}

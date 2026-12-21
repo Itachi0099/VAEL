@@ -4,6 +4,7 @@ import { defaultStore } from '@/core/persistence';
 import { knowledgeBase } from '@/core/knowledge';
 import { Context, User } from '@/core/domain';
 import { StyleVectorMath } from '@/core/intelligence/style-vector';
+import { sanitizeFeedbackProfile } from '@/core/intelligence/feedback-reducer';
 
 export async function POST(request: Request) {
   try {
@@ -20,7 +21,12 @@ export async function POST(request: Request) {
       activeStyles,
       fitProportions,
       subParameter,
+      feedbackProfile: bodyFeedbackProfile,
     } = body;
+
+    // Learned taste (LEARNED_FEEDBACK authority) travels with the client profile; sanitize it as untrusted input.
+    const rawFeedback = bodyFeedbackProfile ?? customUser?.styleProfile?.feedbackProfile;
+    const feedbackProfile = rawFeedback ? sanitizeFeedbackProfile(rawFeedback) : undefined;
 
     const occasion =
       knowledgeBase.getOccasionBySlug(occasionSlug) ||
@@ -114,19 +120,17 @@ export async function POST(request: Request) {
             maxMaintenanceTolerance: customUser.styleProfile?.preferences?.maxMaintenanceTolerance || 'moderate',
             accessoryAffinities: customUser.styleProfile?.preferences?.accessoryAffinities || [],
           },
-          feedbackProfile: {
-            history: [],
-            learnedStyleAffinities: {},
-            learnedColorAffinities: {},
-            learnedSilhouetteAffinities: {},
-            learnedFitAffinities: {},
-            repeatPassCount: {},
-          },
+          feedbackProfile: feedbackProfile || sanitizeFeedbackProfile(undefined),
           updatedAt: new Date().toISOString(),
         },
       };
     } else {
-      userToEvaluate = await defaultStore.getUser(userId || 'usr_vael_curator');
+      const storedUser = await defaultStore.getUser(userId || 'usr_vael_curator');
+      // Overlay session feedback (e.g. demo mode) without mutating the shared store.
+      userToEvaluate =
+        storedUser && feedbackProfile
+          ? { ...storedUser, styleProfile: { ...storedUser.styleProfile, feedbackProfile } }
+          : storedUser;
     }
 
     if (!userToEvaluate) {

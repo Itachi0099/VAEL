@@ -79,6 +79,12 @@ export interface FeedbackProfile {
     highMaintenance?: number;
     [key: string]: number | undefined;
   };
+  /**
+   * Learned formality lean in [-1.0, 1.0] (LEARNED_FEEDBACK authority).
+   * Negative = user keeps passing on looks that read too formal; positive = too casual.
+   * Optional for backwards compatibility with stored profiles.
+   */
+  learnedFormalityShift?: number;
 }
 
 export interface StyleProfile {

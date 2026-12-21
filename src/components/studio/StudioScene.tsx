@@ -92,6 +92,11 @@ const SceneController: React.FC<{
       />
 
 
+      {/* Sky/ground fill so dark garments keep their form instead of reading as flat black */}
+      <hemisphereLight args={['#ffffff', '#5a5650', 0.75]} />
+      {/* Front key from camera side for face and garment fronts */}
+      <directionalLight position={[0.8, 1.6, 4]} intensity={0.55} />
+
       {/* Interactive Mannequin and Garment Slots */}
       <group
         onPointerDown={handlePointerDown}

@@ -38,3 +38,28 @@ export interface Context {
   locationContext?: string; // e.g. 'outdoor terrace', 'creative agency office'
   budgetTier?: 'accessible' | 'elevated' | 'investment';
 }
+
+/**
+ * Temperature bands shown in the UI and used by the engine (°C, upper bounds inclusive
+ * except cold, which is exclusive): cold < 6 · cool 6–15 · mild 16–22 · warm 23–27 · hot > 27.
+ * Fractional readings between labels go to the warmer band (15.1 → mild, 27.1 → hot).
+ * Single source of truth: UI, weather auto-fill and ClimateFabricRules all use this.
+ */
+export const TEMPERATURE_BAND_UPPER_BOUNDS_C = {
+  cold: 6,
+  cool: 15,
+  mild: 22,
+  warm: 27,
+} as const;
+
+export function celsiusToTemperatureLevel(c: number): TemperatureLevel {
+  if (!Number.isFinite(c)) {
+    throw new RangeError(`Invalid temperature: ${c}`);
+  }
+  const b = TEMPERATURE_BAND_UPPER_BOUNDS_C;
+  if (c < b.cold) return 'cold';
+  if (c <= b.cool) return 'cool';
+  if (c <= b.mild) return 'mild';
+  if (c <= b.warm) return 'warm';
+  return 'hot';
+}

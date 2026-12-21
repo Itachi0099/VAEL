@@ -28,8 +28,9 @@ export const StudioMaterials = {
   createHairMaterial: (colorHex: string = '#1c1b1a') => {
     return new THREE.MeshStandardMaterial({
       color: new THREE.Color(colorHex),
-      roughness: 0.75,
-      metalness: 0.1,
+      roughness: 0.6,
+      metalness: 0.05,
+      side: THREE.DoubleSide, // hair shells are open
     });
   },
 

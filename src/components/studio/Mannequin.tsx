@@ -4,183 +4,194 @@ import React, { useMemo } from 'react';
 import * as THREE from 'three';
 import { AvatarAppearance } from './types';
 import { StudioMaterials } from './materials';
+import { BODY, JOINTS, TORSO_PROFILE, makeLathe, mirror, segmentTransform } from './body-geometry';
 
 interface MannequinProps {
   appearance: AvatarAppearance;
 }
 
+/** A capsule spanning two points (limbs). */
+const Limb: React.FC<{ a: THREE.Vector3; b: THREE.Vector3; radius: number; material: THREE.Material }> = ({
+  a,
+  b,
+  radius,
+  material,
+}) => {
+  const { position, quaternion, length } = useMemo(() => segmentTransform(a, b), [a, b]);
+  return (
+    <mesh position={position} quaternion={quaternion} material={material} castShadow receiveShadow>
+      <capsuleGeometry args={[radius, Math.max(0.001, length - radius), 8, 20]} />
+    </mesh>
+  );
+};
+
+/** Sphere band (theta from the crown) with an optional gap at the front (+z) for the face. */
+function hairShell(radius: number, thetaEnd: number, faceGap: number): THREE.SphereGeometry {
+  // SphereGeometry puts +z at phi = π/2.
+  const phiStart = faceGap > 0 ? Math.PI / 2 + faceGap / 2 : 0;
+  const phiLength = faceGap > 0 ? Math.PI * 2 - faceGap : Math.PI * 2;
+  return new THREE.SphereGeometry(radius, 40, 24, phiStart, phiLength, 0, thetaEnd);
+}
+
+const Hair: React.FC<{ appearance: AvatarAppearance; material: THREE.Material }> = ({ appearance, material }) => {
+  const r = BODY.headR;
+  const len = appearance.hairLength;
+  const textured = ['curly', 'coily', 'locs', 'braids', 'twists'].includes(appearance.hairTexture);
+
+  const geos = useMemo(() => {
+    const crown = hairShell(r * 1.06, Math.PI * (len === 'buzz' ? 0.36 : 0.3), 0);
+    const wrap =
+      len === 'buzz'
+        ? hairShell(r * 1.025, Math.PI * 0.52, 2.0)
+        : hairShell(r * (textured ? 1.12 : 1.065), Math.PI * (len === 'short' ? 0.54 : 0.6), 1.75);
+    const dropLen = len === 'long' ? 0.36 : len === 'shoulder' ? 0.22 : len === 'medium' ? 0.1 : 0;
+    // Back drape: open half-cylinder behind the neck (cylinder +z is theta = 0, so back is π).
+    const drape =
+      dropLen > 0
+        ? new THREE.CylinderGeometry(r * 1.0, r * (textured ? 1.35 : 1.15), dropLen, 28, 1, true, Math.PI - 1.45, 2.9)
+        : null;
+    return { crown, wrap, drape, dropLen };
+  }, [r, len, textured]);
+
+  const curls = useMemo(() => {
+    if (!textured || len === 'buzz') return [];
+    const out: [number, number, number][] = [];
+    for (let i = 0; i < 14; i++) {
+      const phi = (i / 14) * Math.PI * 2;
+      const theta = 0.35 + (i % 3) * 0.22;
+      // Skip the face front.
+      if (Math.cos(phi - Math.PI / 2) > 0.55 && theta > 0.5) continue;
+      out.push([
+        -Math.cos(phi) * Math.sin(theta) * r * 1.08,
+        Math.cos(theta) * r * 1.08,
+        Math.sin(phi) * Math.sin(theta) * r * 1.08,
+      ]);
+    }
+    return out;
+  }, [textured, len, r]);
+
+  return (
+    <group>
+      <mesh geometry={geos.crown} material={material} castShadow />
+      <mesh geometry={geos.wrap} material={material} castShadow />
+      {geos.drape && (
+        <mesh geometry={geos.drape} position={[0, -geos.dropLen / 2 - 0.005, -0.012]} material={material} castShadow />
+      )}
+      {curls.map((p, i) => (
+        <mesh key={i} position={p} material={material}>
+          <sphereGeometry args={[r * 0.3, 12, 10]} />
+        </mesh>
+      ))}
+    </group>
+  );
+};
+
+const FacialHair: React.FC<{ style?: string; material: THREE.Material }> = ({ style, material }) => {
+  const r = BODY.headR;
+  const s = (style || '').toLowerCase();
+  const geo = useMemo(() => {
+    if (!s || s.includes('clean')) return null;
+    if (s.includes('mous')) return null;
+    const full = s.includes('full') || s.includes('medium');
+    // Lower-face band, front only.
+    return new THREE.SphereGeometry(
+      r * (full ? 1.07 : 1.015),
+      32,
+      12,
+      Math.PI / 2 - 1.25,
+      2.5,
+      Math.PI * 0.6,
+      Math.PI * (full ? 0.3 : 0.24),
+    );
+  }, [s, r]);
+
+  return (
+    <group>
+      {geo && <mesh geometry={geo} material={material} />}
+      {(s.includes('mous') || s.includes('full') || s.includes('medium') || s.includes('short')) && (
+        <mesh position={[0, -0.032, r * 0.93]} rotation={[0, 0, Math.PI / 2]} material={material}>
+          <capsuleGeometry args={[0.008, 0.035, 4, 8]} />
+        </mesh>
+      )}
+    </group>
+  );
+};
+
 export const Mannequin: React.FC<MannequinProps> = ({ appearance }) => {
   const mannequinMat = useMemo(
     () => StudioMaterials.createMannequinMaterial(appearance.skinTone),
-    [appearance.skinTone]
+    [appearance.skinTone],
   );
-
-  const hairMat = useMemo(
-    () => StudioMaterials.createHairMaterial(appearance.hairColor),
-    [appearance.hairColor]
-  );
-
+  const hairMat = useMemo(() => StudioMaterials.createHairMaterial(appearance.hairColor), [appearance.hairColor]);
   const pedestalMat = useMemo(() => StudioMaterials.createPedestalMaterial(), []);
+
+  const torsoGeo = useMemo(() => {
+    const pts = [new THREE.Vector2(0, BODY.crotchY - 0.01), ...TORSO_PROFILE.map(([r, y]) => new THREE.Vector2(r, y))];
+    return makeLathe(pts, 64);
+  }, []);
+
+  const sides = [1, -1] as const;
 
   return (
     <group position={[0, -0.9, 0]}>
-      {/* 1. Pedestal Ground Anchor */}
+      {/* Pedestal */}
       <mesh position={[0, 0.015, 0]} material={pedestalMat} receiveShadow>
-        <cylinderGeometry args={[0.55, 0.6, 0.03, 48]} />
+        <cylinderGeometry args={[0.55, 0.6, 0.03, 64]} />
       </mesh>
 
-      {/* 2. Feet */}
-      <mesh position={[-0.11, 0.05, 0.04]} material={mannequinMat} castShadow>
-        <boxGeometry args={[0.07, 0.06, 0.18]} />
-      </mesh>
-      <mesh position={[0.11, 0.05, 0.04]} material={mannequinMat} castShadow>
-        <boxGeometry args={[0.07, 0.06, 0.18]} />
-      </mesh>
+      {/* Torso */}
+      <mesh geometry={torsoGeo} scale={[1, 1, BODY.depth]} material={mannequinMat} castShadow receiveShadow />
 
-      {/* 3. Lower Legs (Calves) */}
-      <mesh position={[-0.11, 0.28, 0]} material={mannequinMat} castShadow>
-        <cylinderGeometry args={[0.04, 0.035, 0.42, 24]} />
-      </mesh>
-      <mesh position={[0.11, 0.28, 0]} material={mannequinMat} castShadow>
-        <cylinderGeometry args={[0.04, 0.035, 0.42, 24]} />
-      </mesh>
-
-      {/* 4. Knees */}
-      <mesh position={[-0.11, 0.51, 0]} material={mannequinMat}>
-        <sphereGeometry args={[0.042, 16, 16]} />
-      </mesh>
-      <mesh position={[0.11, 0.51, 0]} material={mannequinMat}>
-        <sphereGeometry args={[0.042, 16, 16]} />
-      </mesh>
-
-      {/* 5. Thighs */}
-      <mesh position={[-0.11, 0.74, 0]} material={mannequinMat} castShadow>
-        <cylinderGeometry args={[0.062, 0.046, 0.42, 24]} />
-      </mesh>
-      <mesh position={[0.11, 0.74, 0]} material={mannequinMat} castShadow>
-        <cylinderGeometry args={[0.062, 0.046, 0.42, 24]} />
-      </mesh>
-
-      {/* 6. Pelvis & Hips */}
-      <mesh position={[0, 0.98, 0]} material={mannequinMat} castShadow>
-        <cylinderGeometry args={[0.165, 0.15, 0.14, 28]} />
-      </mesh>
-
-      {/* 7. Waist & Abdomen */}
-      <mesh position={[0, 1.11, 0]} material={mannequinMat} castShadow>
-        <cylinderGeometry args={[0.15, 0.142, 0.14, 28]} />
-      </mesh>
-
-      {/* 8. Chest & Torso */}
-      <mesh position={[0, 1.28, 0]} material={mannequinMat} castShadow>
-        <cylinderGeometry args={[0.19, 0.152, 0.22, 28]} />
-      </mesh>
-
-      {/* 9. Shoulders */}
-      <mesh position={[0, 1.4, 0]} material={mannequinMat} castShadow>
-        <boxGeometry args={[0.44, 0.07, 0.16]} />
-      </mesh>
-
-      {/* 10. Arms & Forearms */}
-      {/* Left Arm */}
-      <mesh position={[-0.23, 1.25, 0]} rotation={[0, 0, 0.08]} material={mannequinMat} castShadow>
-        <cylinderGeometry args={[0.04, 0.035, 0.28, 20]} />
-      </mesh>
-      <mesh position={[-0.25, 0.97, 0.02]} rotation={[0.05, 0, 0.05]} material={mannequinMat} castShadow>
-        <cylinderGeometry args={[0.035, 0.03, 0.28, 20]} />
-      </mesh>
-      <mesh position={[-0.26, 0.81, 0.03]} material={mannequinMat} castShadow>
-        <boxGeometry args={[0.04, 0.07, 0.03]} />
-      </mesh>
-
-      {/* Right Arm */}
-      <mesh position={[0.23, 1.25, 0]} rotation={[0, 0, -0.08]} material={mannequinMat} castShadow>
-        <cylinderGeometry args={[0.04, 0.035, 0.28, 20]} />
-      </mesh>
-      <mesh position={[0.25, 0.97, 0.02]} rotation={[0.05, 0, -0.05]} material={mannequinMat} castShadow>
-        <cylinderGeometry args={[0.035, 0.03, 0.28, 20]} />
-      </mesh>
-      <mesh position={[0.26, 0.81, 0.03]} material={mannequinMat} castShadow>
-        <boxGeometry args={[0.04, 0.07, 0.03]} />
-      </mesh>
-
-      {/* 11. Neck */}
-      <mesh position={[0, 1.48, 0]} material={mannequinMat} castShadow>
-        <cylinderGeometry args={[0.055, 0.065, 0.12, 24]} />
-      </mesh>
-
-      {/* 12. Head & Editorial Face Feature Profile */}
-      <group position={[0, 1.62, 0]}>
-        {/* Main Cranium / Face */}
-        <mesh material={mannequinMat} castShadow>
-          <sphereGeometry args={[0.105, 32, 32]} />
-        </mesh>
-        {/* Editorial Minimal Jaw/Chin Plane */}
-        <mesh position={[0, -0.055, 0.03]} material={mannequinMat} castShadow>
-          <cylinderGeometry args={[0.075, 0.05, 0.07, 24]} />
-        </mesh>
-
-        {/* 13. Procedural Hair Styling */}
-        {appearance.hairLength === 'buzz' && (
-          <mesh position={[0, 0.025, 0]} material={hairMat}>
-            <sphereGeometry args={[0.108, 24, 24, 0, Math.PI * 2, 0, Math.PI * 0.55]} />
+      {sides.map((side) => (
+        <group key={side}>
+          {/* Deltoid */}
+          <mesh position={mirror(JOINTS.shoulder, side)} scale={[1, 0.95, 0.82]} material={mannequinMat} castShadow>
+            <sphereGeometry args={[0.056, 24, 18]} />
           </mesh>
-        )}
+          {/* Arm */}
+          <Limb a={mirror(JOINTS.shoulder, side)} b={mirror(JOINTS.elbow, side)} radius={0.037} material={mannequinMat} />
+          <Limb a={mirror(JOINTS.elbow, side)} b={mirror(JOINTS.wrist, side)} radius={0.03} material={mannequinMat} />
+          {/* Hand */}
+          <mesh
+            position={mirror(JOINTS.wrist, side).add(new THREE.Vector3(0.004 * side, -0.05, 0.004))}
+            scale={[0.55, 1.25, 0.9]}
+            material={mannequinMat}
+            castShadow
+          >
+            <sphereGeometry args={[0.04, 18, 14]} />
+          </mesh>
+          {/* Leg */}
+          <Limb a={mirror(JOINTS.hip, side)} b={mirror(JOINTS.knee, side)} radius={0.064} material={mannequinMat} />
+          <Limb a={mirror(JOINTS.knee, side)} b={mirror(JOINTS.ankle, side)} radius={0.044} material={mannequinMat} />
+          {/* Foot */}
+          <mesh
+            position={[JOINTS.ankle.x * side, 0.045, 0.04]}
+            rotation={[Math.PI / 2, 0, 0]}
+            scale={[1, 1, 0.75]}
+            material={mannequinMat}
+            castShadow
+          >
+            <capsuleGeometry args={[0.034, 0.12, 6, 14]} />
+          </mesh>
+        </group>
+      ))}
 
-        {appearance.hairLength === 'short' && (
-          <group position={[0, 0.03, 0]}>
-            <mesh material={hairMat}>
-              <sphereGeometry args={[0.114, 24, 24, 0, Math.PI * 2, 0, Math.PI * 0.6]} />
-            </mesh>
-            {appearance.hairTexture === 'curly' || appearance.hairTexture === 'coily' ? (
-              // Textured crown waves
-              <>
-                <mesh position={[0, 0.08, 0.02]} material={hairMat}>
-                  <sphereGeometry args={[0.05, 12, 12]} />
-                </mesh>
-                <mesh position={[-0.04, 0.07, -0.02]} material={hairMat}>
-                  <sphereGeometry args={[0.045, 12, 12]} />
-                </mesh>
-                <mesh position={[0.04, 0.07, -0.02]} material={hairMat}>
-                  <sphereGeometry args={[0.045, 12, 12]} />
-                </mesh>
-              </>
-            ) : null}
-          </group>
-        )}
+      {/* Neck */}
+      <mesh position={[0, 1.52, 0]} material={mannequinMat} castShadow>
+        <cylinderGeometry args={[0.046, 0.056, 0.11, 28]} />
+      </mesh>
 
-        {(appearance.hairLength === 'medium' || appearance.hairLength === 'shoulder' || appearance.hairLength === 'long') && (
-          <group position={[0, 0.03, 0]}>
-            <mesh material={hairMat}>
-              <sphereGeometry args={[0.115, 24, 24, 0, Math.PI * 2, 0, Math.PI * 0.62]} />
-            </mesh>
-            {/* Side drape */}
-            <mesh position={[-0.09, -0.06, -0.02]} rotation={[0, 0, -0.1]} material={hairMat}>
-              <cylinderGeometry args={[0.03, 0.025, appearance.hairLength === 'long' ? 0.28 : 0.16, 12]} />
-            </mesh>
-            <mesh position={[0.09, -0.06, -0.02]} rotation={[0, 0, 0.1]} material={hairMat}>
-              <cylinderGeometry args={[0.03, 0.025, appearance.hairLength === 'long' ? 0.28 : 0.16, 12]} />
-            </mesh>
-            {/* Back drape */}
-            <mesh position={[0, -0.08, -0.08]} material={hairMat}>
-              <cylinderGeometry args={[0.07, 0.06, appearance.hairLength === 'long' ? 0.32 : 0.18, 16]} />
-            </mesh>
-          </group>
-        )}
-
-        {/* 14. Facial Hair (if selected) */}
-        {appearance.facialHairStyle && (
-          <group position={[0, -0.06, 0.045]}>
-            <mesh material={hairMat}>
-              <boxGeometry args={[0.09, 0.04, 0.06]} />
-            </mesh>
-            {appearance.facialHairStyle === 'full-beard' && (
-              <mesh position={[0, -0.04, 0.01]} material={hairMat}>
-                <sphereGeometry args={[0.045, 16, 16]} />
-              </mesh>
-            )}
-          </group>
-        )}
+      {/* Head (slightly ovoid) with hair and facial hair in the same scaled frame */}
+      <group position={[0, BODY.headY, 0]} scale={[0.9, 1.1, 0.97]}>
+        <mesh material={mannequinMat} castShadow>
+          <sphereGeometry args={[BODY.headR, 40, 32]} />
+        </mesh>
+        {/* Nose bridge: a soft cue for which way the figure faces */}
+        <mesh position={[0, -0.012, BODY.headR * 0.97]} scale={[0.5, 1.4, 0.7]} material={mannequinMat}>
+          <sphereGeometry args={[0.014, 12, 10]} />
+        </mesh>
+        <Hair appearance={appearance} material={hairMat} />
+        <FacialHair style={appearance.facialHairStyle} material={hairMat} />
       </group>
     </group>
   );
